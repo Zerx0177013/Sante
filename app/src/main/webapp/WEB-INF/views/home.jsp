@@ -1,14 +1,20 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
+<%@ page import="java.time.LocalDate" %>
+<%@ page import="java.time.Period" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%@ page import="health.app.entity.Utilisateur" %>
+<%@ page import="health.app.entity.Patient" %>
 <%@ page import="health.app.util.ConstanteRole" %>
 <%@ include file="/WEB-INF/views/includes/esc.jspf" %>
 
 <%
     List<?> values = (List<?>) request.getAttribute("utilisateur");
     Utilisateur u = (values != null && !values.isEmpty()) ? (Utilisateur) values.get(0) : null;
-    DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy 'à' HH:mm");
+    // null for a médecin, set for a patient account
+    Patient patient = (u != null) ? u.getPatient() : null;
+    DateTimeFormatter jour = DateTimeFormatter.ofPattern("dd/MM/yyyy");               // LocalDate
+    DateTimeFormatter heure = DateTimeFormatter.ofPattern("dd/MM/yyyy 'à' HH:mm");    // LocalDateTime
     String ctx = request.getContextPath();
     boolean medecin = u != null && u.getRole() != null
             && ConstanteRole.MEDECIN.equals(u.getRole().getLibelle());
@@ -40,8 +46,31 @@
             <div><dt>Email</dt><dd><%= esc(u.getEmail()) %></dd></div>
             <div><dt>Rôle</dt><dd><%= esc(u.getRole().getLibelle()) %></dd></div>
         </dl>
+
+        <% if (patient != null) {
+               int age = Period.between(patient.getDateNaissance(), LocalDate.now()).getYears();
+               boolean aTelephone = patient.getTelephone() != null && !patient.getTelephone().isBlank(); %>
+            <h2>Identité</h2>
+            <dl class="fiche">
+                <div><dt>Nom</dt><dd><%= esc(patient.getNom()) %></dd></div>
+                <div><dt>Date de naissance</dt><dd><%= patient.getDateNaissance().format(jour) %> (<%= age %> ans)</dd></div>
+                <div><dt>Sexe</dt><dd><%= esc(patient.getSexe().getLibelle()) %></dd></div>
+            </dl>
+
+            <h2>Coordonnées</h2>
+            <dl class="fiche">
+                <div><dt>Adresse</dt><dd><%= esc(patient.getAdresse()) %></dd></div>
+                <div><dt>Téléphone</dt><dd><%= aTelephone ? esc(patient.getTelephone()) : "Non renseigné" %></dd></div>
+                <div><dt>Email</dt><dd><%= esc(patient.getEmail()) %></dd></div>
+            </dl>
+
+            <p class="trace-dates">
+                Dossier créé le <%= patient.getDateCreation() != null ? patient.getDateCreation().format(heure) : "(date inconnue)" %><% if (patient.getDateModification() != null) { %>, modifié le <%= patient.getDateModification().format(heure) %><% } %>.
+            </p>
+        <% } %>
+
         <p class="trace-dates">
-            Compte créé le <%= u.getDateCreation() != null ? u.getDateCreation().format(fmt) : "(date inconnue)" %><% if (u.getDateModification() != null) { %>, modifié le <%= u.getDateModification().format(fmt) %><% } %>.
+            Compte créé le <%= u.getDateCreation() != null ? u.getDateCreation().format(heure) : "(date inconnue)" %><% if (u.getDateModification() != null) { %>, modifié le <%= u.getDateModification().format(heure) %><% } %>.
         </p>
     <% } %>
 
