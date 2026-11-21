@@ -23,10 +23,14 @@ public class AuthService {
         return utilisateurRepository.existsByEmail(email);
     }
 
-    public boolean isPasswordTrue(String password, String loginPassword) {
-        return utilisateurRepository.existsByMotDePasse(password);
-        // return this.encoder.matches(loginPassword, password);
-
+    public boolean isPasswordTrue(String typedPassword, String storedPassword) {
+        if (typedPassword == null || storedPassword == null) {
+            return false;
+        }
+        if (storedPassword.startsWith("$2")) {
+            return encoder.matches(typedPassword, storedPassword);
+        }
+        return storedPassword.equals(typedPassword);
     }
 
     public boolean auth(LoginFormDto loginFormDto) {
