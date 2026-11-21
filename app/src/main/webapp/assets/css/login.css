@@ -1,0 +1,101 @@
+/* Page de connexion (les styles communs sont dans app.css) */
+
+.acces {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+/* Panneau "blouse" */
+.blouse {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(2rem, 5vw, 4rem);
+    overflow: hidden;
+}
+
+.marque {
+    margin: 0;
+    font-size: clamp(4rem, 11vw, 9rem);
+    font-weight: 800;
+    line-height: .9;
+    letter-spacing: -0.045em;
+}
+
+.blouse-texte {
+    max-width: 26ch;
+    margin: 1.5rem 0 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: rgba(255,255,255,.86);
+}
+
+.trace {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 3rem;
+}
+
+.trace path {
+    fill: none;
+    stroke: rgba(255,255,255,.7);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: tracer 2.2s cubic-bezier(.45,.05,.3,1) .3s forwards;
+}
+
+@keyframes tracer { to { stroke-dashoffset: 0; } }
+
+/* Formulaire */
+.volet {
+    display: flex;
+    align-items: center;
+    padding: clamp(2rem, 6vw, 5rem);
+}
+
+.formulaire {
+    width: 100%;
+    max-width: 24rem;
+}
+
+.formulaire h1 {
+    margin: 0 0 .5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.consigne {
+    margin: 0 0 2.25rem;
+    color: var(--muted);
+}
+
+.formulaire .btn-large { margin-top: .75rem; }
+
+.aide {
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: .9375rem;
+    color: var(--muted);
+}
+
+/* Mobile : le panneau devient un bandeau */
+@media (max-width: 760px) {
+    .acces { grid-template-columns: 1fr; }
+    .blouse { padding: 1.75rem 1rem 1.25rem; }
+    .marque { font-size: 3.5rem; }
+    .blouse-texte { font-size: 1.0625rem; margin-top: .75rem; }
+    .trace { margin-top: 1.25rem; }
+    .volet { padding: 2rem 1rem 3rem; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .trace path { stroke-dashoffset: 0; }
+}

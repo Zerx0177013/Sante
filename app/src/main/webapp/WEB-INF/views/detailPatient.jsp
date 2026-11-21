@@ -1,5 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
+<%@ page import="java.time.LocalDate" %>
+<%@ page import="java.time.Period" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%@ page import="health.app.entity.Patient" %>
 <%@ include file="/WEB-INF/views/includes/esc.jspf" %>
@@ -8,29 +10,51 @@
     List<?> values = (List<?>) request.getAttribute("patient");
     Patient p = (Patient) values.get(0);
     DateTimeFormatter jour = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    DateTimeFormatter heure = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    DateTimeFormatter heure = DateTimeFormatter.ofPattern("dd/MM/yyyy 'à' HH:mm");
+    int age = Period.between(p.getDateNaissance(), LocalDate.now()).getYears();
+    boolean aTelephone = p.getTelephone() != null && !p.getTelephone().isBlank();
     String ctx = request.getContextPath();
 %>
 <jsp:include page="/WEB-INF/views/includes/header.jsp">
-    <jsp:param name="titre" value="Détails patient" />
+    <jsp:param name="titre" value="Dossier patient" />
 </jsp:include>
 
-    <h1><%= esc(p.getNom()) %></h1>
+    <a class="retour" href="<%= ctx %>/patients">‹ Tous les patients</a>
 
-    <table>
-        <tr><th>Nom</th><td><%= esc(p.getNom()) %></td></tr>
-        <tr><th>Date de naissance</th><td><%= p.getDateNaissance().format(jour) %></td></tr>
-        <tr><th>Sexe</th><td><%= esc(p.getSexe().getLibelle()) %></td></tr>
-        <tr><th>Adresse</th><td><%= esc(p.getAdresse()) %></td></tr>
-        <tr><th>Téléphone</th><td><%= esc(p.getTelephone()) %></td></tr>
-        <tr><th>Email</th><td><%= esc(p.getEmail()) %></td></tr>
-        <tr><th>Créé le</th><td><%= p.getDateCreation() != null ? p.getDateCreation().format(heure) : "" %></td></tr>
-        <tr><th>Modifié le</th><td><%= p.getDateModification() != null ? p.getDateModification().format(heure) : "" %></td></tr>
-    </table>
+    <div class="entete">
+        <div>
+            <h1><%= esc(p.getNom()) %></h1>
+            <p class="sous-titre"><%= esc(p.getSexe().getLibelle()) %>, <%= age %> ans</p>
+        </div>
+        <div class="actions">
+            <a class="btn btn-principal" href="<%= ctx %>/patients/modifier?id=<%= p.getId() %>">Modifier</a>
+            <form action="<%= ctx %>/patients/supprimer" method="POST"
+                  data-confirmer="Supprimer <%= esc(p.getNom()) %> ? Son dossier et son compte seront effacés.">
+                <input type="hidden" name="id" value="<%= p.getId() %>">
+                <button type="submit" class="btn btn-danger">Supprimer</button>
+            </form>
+        </div>
+    </div>
 
-    <p>
-        <a href="<%= ctx %>/patients/modifier?id=<%= p.getId() %>">Modifier</a>
-        <a href="<%= ctx %>/patients">Retour à la liste</a>
+    <h2>Identité</h2>
+    <dl class="fiche">
+        <div><dt>Nom</dt><dd><%= esc(p.getNom()) %></dd></div>
+        <div><dt>Date de naissance</dt><dd><%= p.getDateNaissance().format(jour) %></dd></div>
+        <div><dt>Sexe</dt><dd><%= esc(p.getSexe().getLibelle()) %></dd></div>
+    </dl>
+
+    <h2>Coordonnées</h2>
+    <dl class="fiche">
+        <div><dt>Adresse</dt><dd><%= esc(p.getAdresse()) %></dd></div>
+        <div>
+            <dt>Téléphone</dt>
+            <dd><% if (aTelephone) { %><a href="tel:<%= esc(p.getTelephone()) %>"><%= esc(p.getTelephone()) %></a><% } else { %>Non renseigné<% } %></dd>
+        </div>
+        <div><dt>Email</dt><dd><a href="mailto:<%= esc(p.getEmail()) %>"><%= esc(p.getEmail()) %></a></dd></div>
+    </dl>
+
+    <p class="trace-dates">
+        Dossier créé le <%= p.getDateCreation() != null ? p.getDateCreation().format(heure) : "(date inconnue)" %><% if (p.getDateModification() != null) { %>, modifié le <%= p.getDateModification().format(heure) %><% } %>.
     </p>
 
 <jsp:include page="/WEB-INF/views/includes/footer.jsp" />
