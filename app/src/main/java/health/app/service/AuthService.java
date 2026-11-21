@@ -1,0 +1,46 @@
+package health.app.service;
+
+import java.util.Optional;
+
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import health.app.dto.LoginFormDto;
+import health.app.entity.Utilisateur;
+import health.app.repositories.UtilisateurRepository;
+
+@Service
+public class AuthService {
+    private final UtilisateurRepository utilisateurRepository;
+    private final BCryptPasswordEncoder encoder;
+
+    public AuthService(UtilisateurRepository utilisateurRepository) {
+        this.utilisateurRepository = utilisateurRepository;
+        this.encoder = new BCryptPasswordEncoder();
+    }
+
+    public boolean isEmailRegistered(String email) {
+        return utilisateurRepository.existsByEmail(email);
+    }
+
+    public boolean isPasswordTrue(String password, String loginPassword) {
+        return utilisateurRepository.existsByMotDePasse(password);
+        // return this.encoder.matches(loginPassword, password);
+
+    }
+
+    public boolean auth(LoginFormDto loginFormDto) {
+        Optional<Utilisateur> u = utilisateurRepository.findByEmail(loginFormDto.getEmail());
+
+        if (u.isEmpty()) {
+            return false;
+        }
+
+        Utilisateur utilisateur = u.get();
+        return isPasswordTrue(loginFormDto.getPassword(), utilisateur.getMotDePasse());
+    }
+
+    public String hash(String rawPassword) {
+        return encoder.encode(rawPassword);
+    }
+}
