@@ -2,18 +2,8 @@
 <%@ page import="java.util.List" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%@ page import="health.app.entity.Utilisateur" %>
-<%!
-    // escapes HTML so a name like <script> is displayed, not executed
-    private static String esc(Object value) {
-        if (value == null) return "";
-        return value.toString()
-                .replace("&", "&amp;")
-                .replace("<", "&lt;")
-                .replace(">", "&gt;")
-                .replace("\"", "&quot;")
-                .replace("'", "&#39;");
-    }
-%>
+<%@ include file="/WEB-INF/views/includes/esc.jspf" %>
+
 <%
     List<?> values = (List<?>) request.getAttribute("utilisateur");
     Utilisateur u = (values != null && !values.isEmpty()) ? (Utilisateur) values.get(0) : null;
