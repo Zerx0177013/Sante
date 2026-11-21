@@ -1,6 +1,7 @@
-Table patient : simple
-Table utilisateur : la ou il y a des medecins et patients
-Table role : medecin, patient
+# Sprint 1:
+- Table patient : simple
+- Table utilisateur : la ou il y a des medecins et patients
+- Table role : medecin, patient
 
 Dans la table utilisateur on va mettre informations comme mail, nom, password (hashed), etc
 
@@ -9,17 +10,29 @@ Flow:
         Login -> Page info -> crud patient (Nom, Mail, password)
     Patient:
         Login -> Page information personnel (just mail et nom);
-    
-- [ ] module : authentification
+
+- [x] module : authentification
   - [x] creation du service auth
-  - [ ] creation de fonction auth()
-    - [ ] check l'email 
-    - [ ] check mdp
-    - [ ] return true if all of them are true
-  - [ ] creation AuthController()
-    - [ ] appel de auth()
-    - [ ] if true
-      - [ ] we find via findByEmail and get the role
-      - [ ] insert into session email and role
-      - [ ] redirect with ModAndView
-  - [ ] fonction pour redirect vers la page de login
+  - [x] creation de fonction auth()
+    - [x] check l'email 
+    - [x] check mdp
+    - [x] return true if all of them are true
+  - [x] creation AuthController()
+    - [x] appel de auth()
+    - [x] if true
+      - [x] we find via findByEmail and get the role
+      - [x] insert into session email and role
+      - [x] redirect with ModAndView
+  - [x] fonction pour redirect vers la page de login
+  - [x] creation du dto
+  - [x] creation de la page de login
+
+- [x] Page Home
+  - [x] Creation UtilisateurService
+    - [x] fonction qui charge l'utilisateur
+  - [x] Creation du controller
+    - [x] fonction qui charge les informations a chaque visite
+      - [x] get l'email depuis la session
+      - [x] charge l'utilisateur
+      - [x] envoyer l'user vers la page home.jsp
+  - [x] creation de la page home
