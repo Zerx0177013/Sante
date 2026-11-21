@@ -1,11 +1,12 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="health.app.entity.UtilisateurRole" %>
+<%@ page import="health.app.util.ConstanteRole" %>
 
 <%
     String ctx = request.getContextPath();
     boolean connecte = session.getAttribute("user") != null;
     UtilisateurRole role = (UtilisateurRole) session.getAttribute("role");
-    boolean medecin = role != null && "Médecin".equals(role.getLibelle());
+    boolean medecin = role != null && ConstanteRole.MEDECIN.equals(role.getLibelle());
 %>
 <!DOCTYPE html>
 <html lang="fr">
@@ -22,9 +23,7 @@
         <a href="<%= ctx %>/home">Accueil</a>
 
         <% if (medecin) { %>
-            <%-- links for Médecin only, e.g.:
             <a href="<%= ctx %>/patients">Patients</a>
-            --%>
         <% } %>
 
         <a href="<%= ctx %>/logout">Se déconnecter</a>
