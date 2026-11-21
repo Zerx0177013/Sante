@@ -34,10 +34,10 @@ public class AuthController {
             modAndView.setView("login");
         } else {
             Utilisateur utilisateur = utilisateurService.getUtilisateurByEmail(form.getEmail());
-            session.setAttribute("user-mail", form.getEmail());
-            session.setAttribute("user-role", utilisateur.getRole());
-            modAndView.setView("redirectHome");   // → GET /app/home → UtilisateurController.chargerInformation()
-        }
+            session.setAttribute("user", utilisateur.getEmail());
+            session.setAttribute("role", utilisateur.getRole());
+            modAndView.setView("redirectHome"); 
+        } 
         return modAndView;
     }
 

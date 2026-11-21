@@ -18,7 +18,7 @@ public class UtilisateurController {
     public ModAndView chargerInformation(MySession session, ApplicationContext ctx) {
         ModAndView modAndView = new ModAndView();
 
-        String email = (String) session.getAttribute("user-mail");
+        String email = (String) session.getAttribute("user");
         if (email == null) {
             modAndView.setView("login");
             return modAndView;

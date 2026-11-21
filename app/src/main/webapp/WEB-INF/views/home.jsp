@@ -19,17 +19,13 @@
     Utilisateur u = (values != null && !values.isEmpty()) ? (Utilisateur) values.get(0) : null;
     DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 %>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Accueil - Santé</title>
-</head>
-<body>
+<jsp:include page="/WEB-INF/views/includes/header.jsp">
+    <jsp:param name="titre" value="Accueil" />
+</jsp:include>
+
     <% if (u == null) { %>
         <p>Aucun utilisateur connecté.</p>
-        <a href="${pageContext.request.contextPath}/app/login">Se connecter</a>
+        <a href="${pageContext.request.contextPath}/login">Se connecter</a>
     <% } else { %>
         <h1>Bienvenue <%= esc(u.getNom()) %></h1>
 
@@ -56,8 +52,6 @@
                 <td><%= u.getDateModification() != null ? u.getDateModification().format(fmt) : "" %></td>
             </tr>
         </table>
-
-        <p><a href="${pageContext.request.contextPath}/app/logout">Se déconnecter</a></p>
     <% } %>
-</body>
-</html>
+
+<jsp:include page="/WEB-INF/views/includes/footer.jsp" />
