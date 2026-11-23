@@ -19,6 +19,7 @@ const REPERTOIRE_CDN = "/var/www/sante-cdn"
 const URL_PATIENT = "http://localhost:7777/patient/"
 const QR_SIZE int = 300
 const QR_QUALITY int = 95
+const INTERVALLE = 5 * time.Second
 
 type Patient struct {
 	ID  int    `json:"id"`
@@ -100,9 +101,13 @@ func recupererPatient(url string) ([]Patient, error) {
 }
 
 func main() {
-	err := genererQrCode()
-	if err != nil {
-		log.Fatalf("Erreur : %v", err)
+	var ticker *time.Ticker = time.NewTicker(INTERVALLE)
+	defer ticker.Stop()
+	for {
+		err := genererQrCode()
+		if err != nil {
+			log.Printf("Erreur : %v", err)
+		}
+		<-ticker.C
 	}
-	log.Println("QR codes générés avec succès.")
 }
