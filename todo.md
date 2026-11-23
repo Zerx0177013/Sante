@@ -91,4 +91,4 @@ Avec VirtualHost de Apache pour le cdn.
   - [x] get l'image par rapport a l'id du patient depuis le server apache (?)
     - http://{cdnBaseUrl}/patient/{id}/qrcode/{id}-qrcode.jpeg
   - [x] afficher avec img l'image
-  - [ ] construire une classe util pour construire le string url
+  - [x] construire une classe util pour construire le string url
