@@ -37,28 +37,28 @@ Flow:
       - [x] envoyer l'user vers la page home.jsp
   - [x] creation de la page home
 
-- [ ] Patients
-  - [ ] helper
-    - [ ] validation de formulaire
-    - [ ] remplir objet depuis dto
-  - [ ] Liste
-    - [ ] creation listePatient.jsp
-    - [ ] creation du service
-    - [ ] fonction getAllPatients
-    - [ ] creation controller
-    - [ ] fonction listerPatient
-    - [ ] boucler dans la page la liste
-    - [ ] ajouter un bouton ajouter, supprimer et modifier sous la colonne action
-  - [ ] CRUD
-    - [ ] creation de chaque fonction
-      - [ ] Create
-        - [ ] creation du dto pour
-        - [ ] creation de la page
-        - [ ] insert dans la base
-      - [ ] Update
-        - [ ] utiliser le dto de create
-        - [ ] update dans la base
-      - [ ] Delete
-        - [ ] Simple delete pour l'instant
-      - [ ] Read
-        - [ ] details dans la table patient
+- [x] Patients
+  - [x] helper
+    - [x] validation de formulaire
+    - [x] remplir objet depuis dto
+  - [x] Liste
+    - [x] creation listePatient.jsp
+    - [x] creation du service
+    - [x] fonction getAllPatients
+    - [x] creation controller
+    - [x] fonction listerPatient
+    - [x] boucler dans la page la liste
+    - [x] ajouter un bouton ajouter, supprimer et modifier sous la colonne action
+  - [x] CRUD
+    - [x] creation de chaque fonction
+      - [x] Create
+        - [x] creation du dto pour
+        - [x] creation de la page
+        - [x] insert dans la base
+      - [x] Update
+        - [x] utiliser le dto de create
+        - [x] update dans la base
+      - [x] Delete
+        - [x] Simple delete pour l'instant
+      - [x] Read
+        - [x] details dans la table patient
