@@ -3,18 +3,75 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/skip2/go-qrcode"
+	"image"
+	"image/jpeg"
 	"log"
 	"net/http"
+	"os"
+	"path/filepath"
+	"strconv"
 	"time"
 )
 
 const API_URL = "http://localhost:8080/sante/api/patients"
-
-// const REPERTOIRE_QRCODE = "../cdn/patient/id/qrcode/"
+const REPERTOIRE_CDN = "/var/www/sante-cdn"
+const URL_PATIENT = "http://localhost:7777/patient/"
+const QR_SIZE int = 300
+const QR_QUALITY int = 95
 
 type Patient struct {
-	ID int `json:"id"`
+	ID  int    `json:"id"`
 	Nom string `json:"nom"`
+}
+
+func sauvegarderQrCode(contenu string, dossierPath string, fichierPath string) error {
+	var qr *qrcode.QRCode
+	var err error
+	qr, err = qrcode.New(contenu, qrcode.Medium)
+	if err != nil {
+		return fmt.Errorf("création du QR code : %w", err)
+	}
+	var img image.Image = qr.Image(QR_SIZE)
+	err = os.MkdirAll(dossierPath, 0o755)
+	if err != nil {
+		return fmt.Errorf("création des repertoires : %w", err)
+	}
+	var f *os.File
+	f, err = os.Create(fichierPath)
+	if err != nil {
+		return fmt.Errorf("création de l'image : %w", err)
+	}
+	defer f.Close()
+	err = jpeg.Encode(f, img, &jpeg.Options{Quality: QR_QUALITY})
+	if err != nil {
+		return fmt.Errorf("encodage JPEG : %w", err)
+	}
+	return nil
+}
+
+func genererQrCode() error {
+	var patients []Patient
+	var err error
+	patients, err = recupererPatient(API_URL)
+	if err != nil {
+		return fmt.Errorf("%w", err)
+	}
+	for _, p := range patients {
+
+		var dossier string = filepath.Join(REPERTOIRE_CDN, "patient", strconv.Itoa(p.ID), "qrcode")
+		var fichier string = filepath.Join(dossier, strconv.Itoa(p.ID)+"-qrcode.jpeg")
+		_, err = os.Stat(fichier)
+		if err == nil {
+			continue
+		}
+		var url string = URL_PATIENT + strconv.Itoa(p.ID)
+		err = sauvegarderQrCode(url, dossier, fichier)
+		if err != nil {
+			return fmt.Errorf("%w", err)
+		}
+	}
+	return nil
 }
 
 func recupererPatient(url string) ([]Patient, error) {
@@ -26,30 +83,26 @@ func recupererPatient(url string) ([]Patient, error) {
 	if err != nil {
 		return nil, fmt.Errorf("appel de l'API : %w", err)
 	}
-	
+	defer response.Body.Close()
+
 	if response.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("l'API a répondu %d", response.StatusCode)
 	}
-	
+
 	var patients []Patient
 	err = json.NewDecoder(response.Body).Decode(&patients)
 	if err != nil {
 		return nil, fmt.Errorf("lecture du JSON : %w", err)
-		
+
 	}
-	defer response.Body.Close()
 	return patients, nil
 
 }
 
 func main() {
-	var patients []Patient
-	var err error
-	patients, err = recupererPatient(API_URL)
+	err := genererQrCode()
 	if err != nil {
-		log.Fatal(err)
+		log.Fatalf("Erreur : %v", err)
 	}
-	for _, p := range patients {
-		fmt.Printf("patient %d : %s\n", p.ID, p.Nom)
-	}
+	log.Println("QR codes générés avec succès.")
 }
