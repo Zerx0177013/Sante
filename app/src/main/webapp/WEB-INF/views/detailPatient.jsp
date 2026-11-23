@@ -14,6 +14,8 @@
     int age = Period.between(p.getDateNaissance(), LocalDate.now()).getYears();
     boolean aTelephone = p.getTelephone() != null && !p.getTelephone().isBlank();
     String ctx = request.getContextPath();
+    String qrcodeUrl = (String) ((List<?>) request.getAttribute("qrcodeUrl")).get(0);
+
 %>
 <jsp:include page="/WEB-INF/views/includes/header.jsp">
     <jsp:param name="titre" value="Dossier patient" />
@@ -55,6 +57,12 @@
 
     <p class="trace-dates">
         Dossier créé le <%= p.getDateCreation() != null ? p.getDateCreation().format(heure) : "(date inconnue)" %><% if (p.getDateModification() != null) { %>, modifié le <%= p.getDateModification().format(heure) %><% } %>.
+    </p>
+
+    <h2>QR Code</h2>
+    <p>
+        <img src="<%= esc(qrcodeUrl) %>" alt="QR Code du patient" />
+
     </p>
 
 <jsp:include page="/WEB-INF/views/includes/footer.jsp" />

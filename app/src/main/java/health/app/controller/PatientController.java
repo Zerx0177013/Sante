@@ -7,6 +7,7 @@ import org.springframework.context.ApplicationContext;
 import health.app.dto.PatientFormDto;
 import health.app.entity.Patient;
 import health.app.service.PatientService;
+import health.app.util.CdnConfig;
 import health.app.util.ConstanteRole;
 import roro.annotation.Auth;
 import roro.annotation.MonController;
@@ -54,6 +55,7 @@ public class PatientController {
 
         ModAndView mod = new ModAndView();
         mod.addValue("patient", List.of(patient));
+        mod.addValue("qrcodeUrl", List.of(ctx.getBean(CdnConfig.class).urlQrCode(patient.getId())));
         mod.setView("detailPatient");
         return mod;
     }
