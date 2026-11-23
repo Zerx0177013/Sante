@@ -74,7 +74,7 @@ Avec VirtualHost de Apache pour le cdn.
 - [x] Dans PatientController
   - [x] getAll() api pour le p-auto
   - [x] findById() api pour le php
-- [ ] Programme autonome
+- [x] Programme autonome
   - [x] construction d'un struct
   - [x] appel de getAll() pour avoir les donnees
   - [x] choix du repertoire
