@@ -15,7 +15,7 @@
 
     <servlet-mapping>
         <servlet-name>FrontController</servlet-name>
-        <url-pattern>/app/*</url-pattern>
+        <url-pattern>/</url-pattern>
     </servlet-mapping>
     <listener>
         <listener-class>roro.listener.AppServletContextListener</listener-class>
