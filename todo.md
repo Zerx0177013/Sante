@@ -87,7 +87,8 @@ Avec VirtualHost de Apache pour le cdn.
 - [x] CDN
   - [x] configurer les attributs (ServerName, DocumentRoot)
   - [x] ajouter le repertoire des qrcode dans un virtualhost de apache
-- [ ] fiche patient (java)
-  - [ ] get l'image par rapport a l'id du patient depuis le server apache (?)
+- [x] fiche patient (java)
+  - [x] get l'image par rapport a l'id du patient depuis le server apache (?)
     - http://{cdnBaseUrl}/patient/{id}/qrcode/{id}-qrcode.jpeg
-  - [ ] afficher avec img l'image
+  - [x] afficher avec img l'image
+  - [ ] construire une classe util pour construire le string url
