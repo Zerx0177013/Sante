@@ -71,9 +71,9 @@ Les qr seront stockés dans un repertoire ${repertoire}/cdn/patient/id/qrcode/
 L'information stocké dans le qrcode est l'url php visant l'endpoint du findById dans le PatientController (ex: http://localhost/7777/patient/{id}). Ensuite on doit prendre le qrcode pour l'afficher dans la fiche du patient.
 Avec VirtualHost de Apache pour le cdn.
 
-- [ ] Dans PatientController
-  - [ ] getAll() api pour le p-auto
-  - [ ] findById() api pour le php
+- [x] Dans PatientController
+  - [x] getAll() api pour le p-auto
+  - [x] findById() api pour le php
 - [ ] Programme autonome
   - [ ] appel de getAll() pour avoir les donnees
   - [ ] Pour chaque element 
