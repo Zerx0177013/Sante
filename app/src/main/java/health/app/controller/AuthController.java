@@ -35,7 +35,7 @@ public class AuthController {
         } else {
             Utilisateur utilisateur = utilisateurService.getUtilisateurByEmail(form.getEmail());
             session.setAttribute("user", utilisateur.getEmail());
-            session.setAttribute("role", utilisateur.getRole());
+            session.setAttribute("role", utilisateur.getRole().getLibelle());
             modAndView.setView("redirectHome"); 
         } 
         return modAndView;
