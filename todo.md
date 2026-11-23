@@ -67,7 +67,7 @@ Flow:
 Ajout d'une fonction getAll et findById pour les patients
 Creation d'un programme autonome pour fetch depuis l'endpoint de getAll (api)
 Pour chaque patient on genere et save un code qr de format {id}-qrcode.jpeg.
-Les qr seront stockés dans un repertoire ${cdnBaseUrl}/patient/id/qrcode/
+Les qr seront stockés dans un repertoire ${repertoire}/patient/id/qrcode/
 L'information stocké dans le qrcode est l'url php visant l'endpoint du findById dans le PatientController (ex: http://localhost/7777/patient/{id}). Ensuite on doit prendre le qrcode pour l'afficher dans la fiche du patient.
 Avec VirtualHost de Apache pour le cdn.
 
@@ -77,10 +77,12 @@ Avec VirtualHost de Apache pour le cdn.
 - [ ] Programme autonome
   - [x] construction d'un struct
   - [x] appel de getAll() pour avoir les donnees
-  - [ ] Pour chaque element 
-    - [ ] check si il y a deja un qrcode pour cet id, continue if true
-    - [ ] generer qrcode
-    - [ ] save dans le repertoire
+  - [x] choix du repertoire
+  - [x] choix de l'url php
+  - [x] Pour chaque element 
+    - [x] check si il y a deja un qrcode pour cet id, continue if true
+    - [x] generer qrcode
+    - [x] save dans le repertoire
   - [ ] refetch toutes les x secondes (?)
 - [ ] CDN
   - [ ] configurer les attributs (ServerName, DocumentRoot)
