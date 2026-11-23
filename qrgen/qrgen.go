@@ -48,6 +48,7 @@ func sauvegarderQrCode(contenu string, dossierPath string, fichierPath string) e
 	if err != nil {
 		return fmt.Errorf("encodage JPEG : %w", err)
 	}
+	log.Printf("QR code sauvegardé : %s", fichierPath)
 	return nil
 }
 
@@ -108,6 +109,7 @@ func main() {
 		if err != nil {
 			log.Printf("Erreur : %v", err)
 		}
+		log.Println("Prochaine génération dans 5 secondes.")
 		<-ticker.C
 	}
 }
