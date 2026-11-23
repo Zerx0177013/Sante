@@ -7,9 +7,8 @@
     String ctx = request.getContextPath();
     Object email = session.getAttribute("user");
     boolean connecte = email != null;
-    UtilisateurRole role = (UtilisateurRole) session.getAttribute("role");
-    boolean medecin = role != null && ConstanteRole.MEDECIN.equals(role.getLibelle());
-
+    String role = (String) session.getAttribute("role");
+    boolean medecin = ConstanteRole.MEDECIN.equals(role);
     // URL demandée par le navigateur (avant le forward vers la JSP), pour marquer la page courante
     Object uriForward = request.getAttribute("jakarta.servlet.forward.request_uri");
     String uri = uriForward != null ? uriForward.toString() : request.getRequestURI();
