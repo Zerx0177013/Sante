@@ -84,9 +84,9 @@ Avec VirtualHost de Apache pour le cdn.
     - [x] generer qrcode
     - [x] save dans le repertoire
   - [x] refetch toutes les x secondes (?)
-- [ ] CDN
-  - [ ] configurer les attributs (ServerName, DocumentRoot)
-  - [ ] ajouter le repertoire des qrcode dans un virtualhost de apache
+- [x] CDN
+  - [x] configurer les attributs (ServerName, DocumentRoot)
+  - [x] ajouter le repertoire des qrcode dans un virtualhost de apache
 - [ ] fiche patient (java)
   - [ ] get l'image par rapport a l'id du patient depuis le server apache (?)
     - http://{cdnBaseUrl}/patient/{id}/qrcode/{id}-qrcode.jpeg
