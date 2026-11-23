@@ -83,7 +83,7 @@ Avec VirtualHost de Apache pour le cdn.
     - [x] check si il y a deja un qrcode pour cet id, continue if true
     - [x] generer qrcode
     - [x] save dans le repertoire
-  - [ ] refetch toutes les x secondes (?)
+  - [x] refetch toutes les x secondes (?)
 - [ ] CDN
   - [ ] configurer les attributs (ServerName, DocumentRoot)
   - [ ] ajouter le repertoire des qrcode dans un virtualhost de apache
