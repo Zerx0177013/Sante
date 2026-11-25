@@ -7,15 +7,31 @@ import org.springframework.context.ApplicationContext;
 import health.app.dto.PatientFormDto;
 import health.app.entity.Patient;
 import health.app.service.PatientService;
+import health.app.util.CdnConfig;
 import health.app.util.ConstanteRole;
 import roro.annotation.Auth;
 import roro.annotation.MonController;
+import roro.annotation.Rest;
 import roro.annotation.UrlMapping;
 import roro.util.ModAndView;
 
-
 @MonController
 public class PatientController {
+
+    @Rest
+    @UrlMapping(value = "/api/patients", method = "GET")
+    public List<Patient> getAll(ApplicationContext ctx) {
+        PatientService patientService = ctx.getBean(PatientService.class);
+        List<Patient> liste = patientService.getAllPatient();
+        return liste;
+    }
+
+    @Rest
+    @UrlMapping(value = "/api/patient", method = "GET")
+    public Patient findById(Integer id, ApplicationContext ctx) {
+        PatientService patientService = ctx.getBean(PatientService.class);
+        return patientService.getPatientById(id);
+    }
 
     @Auth(roles = ConstanteRole.MEDECIN)
     @UrlMapping(value = "/patients", method = "GET")
@@ -39,10 +55,10 @@ public class PatientController {
 
         ModAndView mod = new ModAndView();
         mod.addValue("patient", List.of(patient));
+        mod.addValue("qrcodeUrl", List.of(ctx.getBean(CdnConfig.class).urlQrCode(patient.getId())));
         mod.setView("detailPatient");
         return mod;
     }
-
 
     @Auth(roles = ConstanteRole.MEDECIN)
     @UrlMapping(value = "/patients/ajouter", method = "GET")
@@ -62,7 +78,6 @@ public class PatientController {
         }
         return redirect("/patients");
     }
-
 
     @Auth(roles = ConstanteRole.MEDECIN)
     @UrlMapping(value = "/patients/modifier", method = "GET")
@@ -87,7 +102,6 @@ public class PatientController {
         }
         return redirect("/patients");
     }
-
 
     @Auth(roles = ConstanteRole.MEDECIN)
     @UrlMapping(value = "/patients/supprimer", method = "POST")
