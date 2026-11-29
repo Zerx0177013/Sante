@@ -96,12 +96,12 @@ Avec VirtualHost de Apache pour le cdn.
 # Sprint 2 bis
 Le programme autonome synchronise le CDN avec l'API : il génère les QR manquants et supprime ceux des patients qui n'existent plus.
 
-- [ ] suppression qrcode
-  - [ ] un seul appel getAll() par cycle, partagé entre génération et suppression
-  - [ ] si l'appel API échoue, ne rien supprimer
-  - [ ] si l'API renvoie une liste vide, ne rien supprimer (protection)
-  - [ ] lister les dossiers ${repertoire}/patient/ (seulement les noms numériques)
-  - [ ] supprimer les dossiers dont l'id n'est plus dans la liste de l'API
+- [x] suppression qrcode
+  - [x] un seul appel getAll() par cycle, partagé entre génération et suppression
+  - [x] si l'appel API échoue, ne rien supprimer
+  - [x] si l'API renvoie une liste vide, ne rien supprimer (protection)
+  - [x] lister les dossiers ${repertoire}/patient/ (seulement les noms numériques)
+  - [x] supprimer les dossiers dont l'id n'est plus dans la liste de l'API
 scanner les ids des qrcodes existant
-  - [ ] comparer avec les ids de getAll
-  - [ ] supprimer les qrcodes orphelins
+  - [x] comparer avec les ids de getAll
+  - [x] supprimer les qrcodes orphelins
