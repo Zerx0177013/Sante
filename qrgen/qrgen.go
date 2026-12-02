@@ -52,13 +52,8 @@ func sauvegarderQrCode(contenu string, dossierPath string, fichierPath string) e
 	return nil
 }
 
-func genererQrCode() error {
-	var patients []Patient
+func genererQrCodes(patients []Patient) error {
 	var err error
-	patients, err = recupererPatient(API_URL)
-	if err != nil {
-		return fmt.Errorf("%w", err)
-	}
 	for _, p := range patients {
 
 		var dossier string = filepath.Join(REPERTOIRE_CDN, "patient", strconv.Itoa(p.ID), "qrcode")
@@ -72,6 +67,70 @@ func genererQrCode() error {
 		if err != nil {
 			return fmt.Errorf("%w", err)
 		}
+	}
+	return nil
+}
+
+func supprimerQrCodesOrphelins(patients []Patient) error {
+	if len(patients) == 0 {
+		log.Println("L'API a renvoyé une liste vide : aucune suppression effectuée.")
+		return nil
+	}
+
+	var existants map[int]bool = make(map[int]bool)
+	for _, p := range patients {
+		existants[p.ID] = true
+	}
+
+	var racine string = filepath.Join(REPERTOIRE_CDN, "patient")
+	var entrees []os.DirEntry
+	var err error
+	entrees, err = os.ReadDir(racine)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return fmt.Errorf("lecture de %s : %w", racine, err)
+	}
+
+	for _, e := range entrees {
+		if !e.IsDir() {
+			continue
+		}
+		var id int
+		id, err = strconv.Atoi(e.Name())
+		if err != nil {
+			// on ne touche pas à ce qui n'est pas un id de patient
+			continue
+		}
+		if existants[id] {
+			continue
+		}
+		var dossier string = filepath.Join(racine, e.Name())
+		err = os.RemoveAll(dossier)
+		if err != nil {
+			return fmt.Errorf("suppression de %s : %w", dossier, err)
+		}
+		log.Printf("QR code supprimé (patient %d) : %s", id, dossier)
+	}
+	return nil
+}
+
+func synchroniser() error {
+	var patients []Patient
+	var err error
+	// Si l'API échoue, on sort avant toute suppression
+	patients, err = recupererPatient(API_URL)
+	if err != nil {
+		return fmt.Errorf("%w", err)
+	}
+	err = genererQrCodes(patients)
+	if err != nil {
+		return fmt.Errorf("%w", err)
+	}
+	err = supprimerQrCodesOrphelins(patients)
+	if err != nil {
+		return fmt.Errorf("%w", err)
 	}
 	return nil
 }
@@ -105,11 +164,11 @@ func main() {
 	var ticker *time.Ticker = time.NewTicker(INTERVALLE)
 	defer ticker.Stop()
 	for {
-		err := genererQrCode()
+		err := synchroniser()
 		if err != nil {
 			log.Printf("Erreur : %v", err)
 		}
-		log.Println("Prochaine génération dans 5 secondes.")
+		log.Println("Prochaine synchronisation dans 5 secondes.")
 		<-ticker.C
 	}
 }
