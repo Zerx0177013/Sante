@@ -110,18 +110,21 @@ scanner les ids des qrcodes existant
 Ajout de middleware message broker (RabbitMQ?).
 le consumer est un programme standalone et le producer sera dans le controller? java de l'ajout de patient.
 
-- [ ] setup
-  - [ ] installation de RabbitMQ
-  - [ ] configuration
+- [x] setup
+  - [x] installation de RabbitMQ
+  - [x] configuration
+  - [x] dependance spring-rabbit (3.2.6) dans le pom
+  - [x] proprietes rabbitmq.* dans application.properties
 - [ ] the producer
-  - [ ] creer une classe utilitaire (messageSender)
-    - [ ] fonction envoyerMessage (String message)
-      - [ ] declarer le nom de la file
-      - [ ] creer une instance de ConnectionFactory
-      - [ ] creer une Connection connection avec
-      - [ ] creer un channel avec les config necessaires (nom de la file, ...)
-      - [ ] add the message to the queue
-      - [ ] print logs
+  - [x] creer une classe utilitaire (MessageHandler, @Component)
+    - [x] creer le CachingConnectionFactory (host, port, user, password)
+    - [x] creer le RabbitTemplate et le RabbitAdmin
+    - [x] fermer la connexion a l'arret (DisposableBean)
+    - [x] fonction send(String queue, Object message)
+      - [x] declarer la file (durable, creee si absente)
+      - [x] add the message to the queue (convertAndSend)
+  - [ ] appeler send() dans le controller de l'ajout de patient
+  - [ ] tester l'envoi avec un vrai serveur RabbitMQ (interface web :15672)
 - [ ] standalone program (the consumer)
   - [ ] set le nom de la file
   - [ ] set le nom de l'url
