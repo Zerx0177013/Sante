@@ -74,10 +74,9 @@ public class PatientController {
         MessageHandler messageHandler = ctx.getBean(MessageHandler.class);
 
         try {
-            patientService.creerPatient(form);
-            Patient patient = patientService.getPatientById(form.getId());
+            Patient patient = patientService.creerPatient(form);
             messageHandler.envoyerMessage("patients",
-                    "Le patient avec id : " + String.valueOf(patient.getId()) + " a été ajouté avec succès.");
+                    "Le patient avec id : " + patient.getId() + " a été ajouté avec succès.");
 
         } catch (IllegalArgumentException e) {
             form.setMotDePasse(null);
