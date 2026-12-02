@@ -9,6 +9,7 @@ import health.app.entity.Patient;
 import health.app.service.PatientService;
 import health.app.util.CdnConfig;
 import health.app.util.ConstanteRole;
+import health.app.util.MessageHandler;
 import roro.annotation.Auth;
 import roro.annotation.MonController;
 import roro.annotation.Rest;
@@ -70,8 +71,14 @@ public class PatientController {
     @UrlMapping(value = "/patients/ajouter", method = "POST")
     public ModAndView ajouterPatient(PatientFormDto form, ApplicationContext ctx) {
         PatientService patientService = ctx.getBean(PatientService.class);
+        MessageHandler messageHandler = ctx.getBean(MessageHandler.class);
+
         try {
             patientService.creerPatient(form);
+            Patient patient = patientService.getPatientById(form.getId());
+            messageHandler.envoyerMessage("patients",
+                    "Le patient avec id : " + String.valueOf(patient.getId()) + " a été ajouté avec succès.");
+
         } catch (IllegalArgumentException e) {
             form.setMotDePasse(null);
             return formulaire(ctx, form, e.getMessage());
