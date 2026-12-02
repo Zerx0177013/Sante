@@ -21,6 +21,7 @@
 		<postgresql.version>42.7.14</postgresql.version>
 		<servlet-api.version>5.0.0</servlet-api.version>
 		<junit.version>5.12.2</junit.version>
+		<spring-amqp.version>3.2.6</spring-amqp.version>
 	</properties>
 
 	<dependencyManagement>
@@ -88,6 +89,13 @@
 					<artifactId>spring-boot-starter-web</artifactId>
 				</exclusion>
 			</exclusions>
+		</dependency>
+
+		<!-- RabbitMQ (RabbitTemplate, CachingConnectionFactory) -->
+		<dependency>
+			<groupId>org.springframework.amqp</groupId>
+			<artifactId>spring-rabbit</artifactId>
+			<version>${spring-amqp.version}</version>
 		</dependency>
 
 		<!-- provided by Tomcat -->
