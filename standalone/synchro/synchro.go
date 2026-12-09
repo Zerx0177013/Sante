@@ -6,8 +6,6 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"image"
-	"image/jpeg"
 	"log"
 	"net/http"
 	"os"
@@ -15,31 +13,21 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/skip2/go-qrcode"
+	"qrcommun"
 )
 
 const API_URL = "http://localhost:8080/sante/api/patients"
-const REPERTOIRE_CDN = "/var/www/sante-cdn"
-const URL_PATIENT = "http://localhost:7777/patient/"
-const QR_SIZE int = 300
-const QR_QUALITY int = 95
 
 type Patient struct {
 	ID int `json:"id"`
 }
 
 func genererQrCodes(patients []Patient) error {
-	var err error
 	for _, p := range patients {
-
-		var dossier string = filepath.Join(REPERTOIRE_CDN, "patient", strconv.Itoa(p.ID), "qrcode")
-		var fichier string = filepath.Join(dossier, strconv.Itoa(p.ID)+"-qrcode.jpeg")
-		_, err = os.Stat(fichier)
-		if err == nil {
+		if qrcommun.Existe(p.ID) {
 			continue
 		}
-		var url string = URL_PATIENT + strconv.Itoa(p.ID)
-		err = sauvegarderQrCode(url, dossier, fichier)
+		err := qrcommun.GenererQrCode(p.ID)
 		if err != nil {
 			return fmt.Errorf("%w", err)
 		}
@@ -58,7 +46,7 @@ func supprimerQrCodesOrphelins(patients []Patient) error {
 		existants[p.ID] = true
 	}
 
-	var racine string = filepath.Join(REPERTOIRE_CDN, "patient")
+	var racine string = filepath.Join(qrcommun.REPERTOIRE_CDN, "patient")
 	var entrees []os.DirEntry
 	var err error
 	entrees, err = os.ReadDir(racine)
@@ -134,32 +122,6 @@ func recupererPatient(url string) ([]Patient, error) {
 	}
 	return patients, nil
 
-}
-
-func sauvegarderQrCode(contenu string, dossierPath string, fichierPath string) error {
-	var qr *qrcode.QRCode
-	var err error
-	qr, err = qrcode.New(contenu, qrcode.Medium)
-	if err != nil {
-		return fmt.Errorf("création du QR code : %w", err)
-	}
-	var img image.Image = qr.Image(QR_SIZE)
-	err = os.MkdirAll(dossierPath, 0o755)
-	if err != nil {
-		return fmt.Errorf("création des repertoires : %w", err)
-	}
-	var f *os.File
-	f, err = os.Create(fichierPath)
-	if err != nil {
-		return fmt.Errorf("création de l'image : %w", err)
-	}
-	defer f.Close()
-	err = jpeg.Encode(f, img, &jpeg.Options{Quality: QR_QUALITY})
-	if err != nil {
-		return fmt.Errorf("encodage JPEG : %w", err)
-	}
-	log.Printf("QR code sauvegardé : %s", fichierPath)
-	return nil
 }
 
 func main() {

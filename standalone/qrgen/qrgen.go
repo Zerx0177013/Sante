@@ -2,24 +2,19 @@ package main
 
 import (
 	"fmt"
-	amqp "github.com/rabbitmq/amqp091-go"
-	"github.com/skip2/go-qrcode"
-	"image"
-	"image/jpeg"
 	"log"
 	"os"
 	"os/signal"
-	"path/filepath"
 	"strconv"
 	"syscall"
+
+	amqp "github.com/rabbitmq/amqp091-go"
+
+	"qrcommun"
 )
 
 const RABBITMQ_URL = "amqp://rabbitmq:rabbitmq@localhost:5672/"
 const NOM_FILE = "patients"
-const REPERTOIRE_CDN = "/var/www/sante-cdn"
-const URL_PATIENT = "http://localhost:7777/patient/"
-const QR_SIZE int = 300
-const QR_QUALITY int = 95
 
 func connecter(url string) (*amqp.Connection, *amqp.Channel, error) {
 	conn, err := amqp.Dial(url)
@@ -54,7 +49,12 @@ func traiterMessage(msg amqp.Delivery) {
 		return
 	}
 	log.Printf("nouveau patient : %d", id)
-	genererQrCodes1(id)
+	err = qrcommun.GenererQrCode(id)
+	if err != nil {
+		// on ack quand meme : le remettre dans la file le ferait echouer en boucle,
+		// le programme synchro regenerera les qrcodes manquants
+		log.Printf("echec du qrcode du patient %d : %v", id, err)
+	}
 	msg.Ack(false)
 }
 
@@ -78,47 +78,6 @@ func consommer(messages <-chan amqp.Delivery, stop <-chan os.Signal) error {
 		}
 	}
 }
-func sauvegarderQrCode(contenu string, dossierPath string, fichierPath string) error {
-	var qr *qrcode.QRCode
-	var err error
-	qr, err = qrcode.New(contenu, qrcode.Medium)
-	if err != nil {
-		return fmt.Errorf("création du QR code : %w", err)
-	}
-	var img image.Image = qr.Image(QR_SIZE)
-	err = os.MkdirAll(dossierPath, 0o755)
-	if err != nil {
-		return fmt.Errorf("création des repertoires : %w", err)
-	}
-	var f *os.File
-	f, err = os.Create(fichierPath)
-	if err != nil {
-		return fmt.Errorf("création de l'image : %w", err)
-	}
-	defer f.Close()
-	err = jpeg.Encode(f, img, &jpeg.Options{Quality: QR_QUALITY})
-	if err != nil {
-		return fmt.Errorf("encodage JPEG : %w", err)
-	}
-	log.Printf("QR code sauvegardé : %s", fichierPath)
-	return nil
-}
-
-func genererQrCodes1(id int) error {
-	var err error
-
-	var dossier string = filepath.Join(REPERTOIRE_CDN, "patient", strconv.Itoa(id), "qrcode")
-	var fichier string = filepath.Join(dossier, strconv.Itoa(id)+"-qrcode.jpeg")
-
-	var url string = URL_PATIENT + strconv.Itoa(id)
-	err = sauvegarderQrCode(url, dossier, fichier)
-	if err != nil {
-		return fmt.Errorf("%w", err)
-	}
-
-	return nil
-}
-
 func main() {
 	conn, ch, err := connecter(RABBITMQ_URL)
 	if err != nil {
