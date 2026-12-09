@@ -132,3 +132,46 @@ le consumer est un programme standalone et le producer sera dans le controller? 
   - [x] ouvrir un chanel avec le queue-name depuis la connexion
   - [x] recuperer le message
   - [x] print it
+- [x] qrgen devient un consumer
+  - [x] ecouter la file "patients" (ack manuel)
+  - [x] lire l'id du patient dans le message
+    - [x] message invalide : ack et ignorer (sinon il reste bloque dans la file)
+  - [x] generer et sauvegarder le qrcode du patient recu
+  - [x] arret propre (Ctrl+C / SIGTERM)
+  - [x] logger l'erreur si la generation du qrcode echoue
+- [x] programme de rattrapage (standalone/synchro)
+  - [x] deplacer la synchronisation API -> CDN hors de qrgen
+  - [x] generer les qrcodes manquants
+  - [x] supprimer les qrcodes orphelins
+  - [x] mettre en commun le code QR avec qrgen (module standalone/qrcommun)
+
+# Sprint 4
+A propos de :
+  Parametre et ordonnance
+  Etablissement medical
+
+Parametre
+  pulse
+  temperature
+  tension
+  poids
+
+on fait une consultation et on doit savoir qui et ou l'a fait
+
+Consultation
+  Qui patient
+  Qui docteur
+  Ou etablissement
+  Date heure
+
+Entite Medicament aussi
+  libelle
+
+Une consultation donne un parametre et un ordonnance
+
+Ordonnance:
+  posologie
+  libelle
+  nbr jours de consommation
+
+Livraison : page pour faire une consultation et une fiche patient avec la liste de consultation.
