@@ -76,7 +76,7 @@ public class PatientController {
         try {
             Patient patient = patientService.creerPatient(form);
             messageHandler.envoyerMessage("patients",
-                    "Le patient avec id : " + patient.getId() + " a été ajouté avec succès.");
+                    String.valueOf(patient.getId()));
 
         } catch (IllegalArgumentException e) {
             form.setMotDePasse(null);
