@@ -115,7 +115,7 @@ le consumer est un programme standalone et le producer sera dans le controller? 
   - [x] configuration
   - [x] dependance spring-rabbit (3.2.6) dans le pom
   - [x] proprietes rabbitmq.* dans application.properties
-- [ ] the producer
+- [x] the producer
   - [x] creer une classe utilitaire (MessageHandler, @Component)
     - [x] creer le CachingConnectionFactory (host, port, user, password)
     - [x] creer le RabbitTemplate et le RabbitAdmin
@@ -123,12 +123,12 @@ le consumer est un programme standalone et le producer sera dans le controller? 
     - [x] fonction send(String queue, Object message)
       - [x] declarer la file (durable, creee si absente)
       - [x] add the message to the queue (convertAndSend)
-  - [ ] appeler send() dans le controller de l'ajout de patient
-  - [ ] tester l'envoi avec un vrai serveur RabbitMQ (interface web :15672)
-- [ ] standalone program (the consumer)
-  - [ ] set le nom de la file
-  - [ ] set le nom de l'url
-  - [ ] se connecter avec l'url
-  - [ ] ouvrir un chanel avec le queue-name depuis la connexion
-  - [ ] recuperer le message
-  - [ ] print it
+  - [x] appeler send() dans le controller de l'ajout de patient
+  - [x] tester l'envoi avec un vrai serveur RabbitMQ (interface web :15672)
+- [x] standalone program (the consumer)
+  - [x] set le nom de la file
+  - [x] set le nom de l'url
+  - [x] se connecter avec l'url
+  - [x] ouvrir un chanel avec le queue-name depuis la connexion
+  - [x] recuperer le message
+  - [x] print it
