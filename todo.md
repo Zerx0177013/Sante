@@ -105,3 +105,30 @@ Le programme autonome synchronise le CDN avec l'API : il génère les QR manquan
 scanner les ids des qrcodes existant
   - [x] comparer avec les ids de getAll
   - [x] supprimer les qrcodes orphelins
+
+# Sprint 3
+Ajout de middleware message broker (RabbitMQ?).
+le consumer est un programme standalone et le producer sera dans le controller? java de l'ajout de patient.
+
+- [x] setup
+  - [x] installation de RabbitMQ
+  - [x] configuration
+  - [x] dependance spring-rabbit (3.2.6) dans le pom
+  - [x] proprietes rabbitmq.* dans application.properties
+- [x] the producer
+  - [x] creer une classe utilitaire (MessageHandler, @Component)
+    - [x] creer le CachingConnectionFactory (host, port, user, password)
+    - [x] creer le RabbitTemplate et le RabbitAdmin
+    - [x] fermer la connexion a l'arret (DisposableBean)
+    - [x] fonction send(String queue, Object message)
+      - [x] declarer la file (durable, creee si absente)
+      - [x] add the message to the queue (convertAndSend)
+  - [x] appeler send() dans le controller de l'ajout de patient
+  - [x] tester l'envoi avec un vrai serveur RabbitMQ (interface web :15672)
+- [x] standalone program (the consumer)
+  - [x] set le nom de la file
+  - [x] set le nom de l'url
+  - [x] se connecter avec l'url
+  - [x] ouvrir un chanel avec le queue-name depuis la connexion
+  - [x] recuperer le message
+  - [x] print it
