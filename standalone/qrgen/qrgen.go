@@ -1,31 +1,83 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
+	amqp "github.com/rabbitmq/amqp091-go"
 	"github.com/skip2/go-qrcode"
 	"image"
 	"image/jpeg"
 	"log"
-	"net/http"
 	"os"
+	"os/signal"
 	"path/filepath"
 	"strconv"
-	"time"
+	"syscall"
 )
 
-const API_URL = "http://localhost:8080/sante/api/patients"
+const RABBITMQ_URL = "amqp://rabbitmq:rabbitmq@localhost:5672/"
+const NOM_FILE = "patients"
 const REPERTOIRE_CDN = "/var/www/sante-cdn"
 const URL_PATIENT = "http://localhost:7777/patient/"
 const QR_SIZE int = 300
 const QR_QUALITY int = 95
-const INTERVALLE = 5 * time.Second
 
-type Patient struct {
-	ID  int    `json:"id"`
-	Nom string `json:"nom"`
+func connecter(url string) (*amqp.Connection, *amqp.Channel, error) {
+	conn, err := amqp.Dial(url)
+	if err != nil {
+		return nil, nil, fmt.Errorf("connexion a RabbitMQ : %w", err)
+	}
+	ch, err := conn.Channel()
+	if err != nil {
+		conn.Close()
+		return nil, nil, fmt.Errorf("ouverture du channel : %w", err)
+	}
+	return conn, ch, nil
 }
 
+func ecouterFile(ch *amqp.Channel, nomFile string) (<-chan amqp.Delivery, error) {
+	_, err := ch.QueueDeclare(nomFile, true, false, false, false, nil)
+	if err != nil {
+		return nil, fmt.Errorf("declaration de la file %s : %w", nomFile, err)
+	}
+	messages, err := ch.Consume(nomFile, "", false, false, false, false, nil)
+	if err != nil {
+		return nil, fmt.Errorf("abonnement a la file %s : %w", nomFile, err)
+	}
+	return messages, nil
+}
+
+func traiterMessage(msg amqp.Delivery) {
+	id, err := strconv.Atoi(string(msg.Body))
+	if err != nil {
+		log.Printf("message invalide %q : %v", msg.Body, err)
+		msg.Ack(false) // on le retire de la file, il ne sera jamais valide
+		return
+	}
+	log.Printf("nouveau patient : %d", id)
+	genererQrCodes1(id)
+	msg.Ack(false)
+}
+
+func signalArret() <-chan os.Signal {
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
+	return stop
+}
+
+func consommer(messages <-chan amqp.Delivery, stop <-chan os.Signal) error {
+	for {
+		select {
+		case msg, ok := <-messages:
+			if !ok {
+				return fmt.Errorf("connexion a RabbitMQ perdue")
+			}
+			traiterMessage(msg)
+		case <-stop:
+			log.Print("arret du consumer")
+			return nil
+		}
+	}
+}
 func sauvegarderQrCode(contenu string, dossierPath string, fichierPath string) error {
 	var qr *qrcode.QRCode
 	var err error
@@ -52,123 +104,37 @@ func sauvegarderQrCode(contenu string, dossierPath string, fichierPath string) e
 	return nil
 }
 
-func genererQrCodes(patients []Patient) error {
+func genererQrCodes1(id int) error {
 	var err error
-	for _, p := range patients {
 
-		var dossier string = filepath.Join(REPERTOIRE_CDN, "patient", strconv.Itoa(p.ID), "qrcode")
-		var fichier string = filepath.Join(dossier, strconv.Itoa(p.ID)+"-qrcode.jpeg")
-		_, err = os.Stat(fichier)
-		if err == nil {
-			continue
-		}
-		var url string = URL_PATIENT + strconv.Itoa(p.ID)
-		err = sauvegarderQrCode(url, dossier, fichier)
-		if err != nil {
-			return fmt.Errorf("%w", err)
-		}
-	}
-	return nil
-}
+	var dossier string = filepath.Join(REPERTOIRE_CDN, "patient", strconv.Itoa(id), "qrcode")
+	var fichier string = filepath.Join(dossier, strconv.Itoa(id)+"-qrcode.jpeg")
 
-func supprimerQrCodesOrphelins(patients []Patient) error {
-	if len(patients) == 0 {
-		log.Println("L'API a renvoyé une liste vide : aucune suppression effectuée.")
-		return nil
-	}
-
-	var existants map[int]bool = make(map[int]bool)
-	for _, p := range patients {
-		existants[p.ID] = true
-	}
-
-	var racine string = filepath.Join(REPERTOIRE_CDN, "patient")
-	var entrees []os.DirEntry
-	var err error
-	entrees, err = os.ReadDir(racine)
-	if err != nil {
-		if os.IsNotExist(err) {
-			return nil
-		}
-		return fmt.Errorf("lecture de %s : %w", racine, err)
-	}
-
-	for _, e := range entrees {
-		if !e.IsDir() {
-			continue
-		}
-		var id int
-		id, err = strconv.Atoi(e.Name())
-		if err != nil {
-			// on ne touche pas à ce qui n'est pas un id de patient
-			continue
-		}
-		if existants[id] {
-			continue
-		}
-		var dossier string = filepath.Join(racine, e.Name())
-		err = os.RemoveAll(dossier)
-		if err != nil {
-			return fmt.Errorf("suppression de %s : %w", dossier, err)
-		}
-		log.Printf("QR code supprimé (patient %d) : %s", id, dossier)
-	}
-	return nil
-}
-
-func synchroniser() error {
-	var patients []Patient
-	var err error
-	// Si l'API échoue, on sort avant toute suppression
-	patients, err = recupererPatient(API_URL)
+	var url string = URL_PATIENT + strconv.Itoa(id)
+	err = sauvegarderQrCode(url, dossier, fichier)
 	if err != nil {
 		return fmt.Errorf("%w", err)
 	}
-	err = genererQrCodes(patients)
-	if err != nil {
-		return fmt.Errorf("%w", err)
-	}
-	err = supprimerQrCodesOrphelins(patients)
-	if err != nil {
-		return fmt.Errorf("%w", err)
-	}
+
 	return nil
-}
-
-func recupererPatient(url string) ([]Patient, error) {
-	var client *http.Client = &http.Client{Timeout: 10 * time.Second}
-
-	var response *http.Response
-	var err error
-	response, err = client.Get(url)
-	if err != nil {
-		return nil, fmt.Errorf("appel de l'API : %w", err)
-	}
-	defer response.Body.Close()
-
-	if response.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("l'API a répondu %d", response.StatusCode)
-	}
-
-	var patients []Patient
-	err = json.NewDecoder(response.Body).Decode(&patients)
-	if err != nil {
-		return nil, fmt.Errorf("lecture du JSON : %w", err)
-
-	}
-	return patients, nil
-
 }
 
 func main() {
-	var ticker *time.Ticker = time.NewTicker(INTERVALLE)
-	defer ticker.Stop()
-	for {
-		err := synchroniser()
-		if err != nil {
-			log.Printf("Erreur : %v", err)
-		}
-		log.Println("Prochaine synchronisation dans 5 secondes.")
-		<-ticker.C
+	conn, ch, err := connecter(RABBITMQ_URL)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer conn.Close()
+	defer ch.Close()
+
+	messages, err := ecouterFile(ch, NOM_FILE)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	log.Printf("en attente de messages sur la file %s (Ctrl+C pour quitter)", NOM_FILE)
+	err = consommer(messages, signalArret())
+	if err != nil {
+		log.Fatal(err)
 	}
 }
