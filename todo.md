@@ -156,7 +156,7 @@ Parametre
   tension
   poids
 
-on fait une consultation et on doit savoir qui et ou l'a fait
+on fait une consultation et on doit savoir qui et ou on l'a fait
 
 Consultation
   Qui patient
@@ -171,7 +171,40 @@ Une consultation donne un parametre et un ordonnance
 
 Ordonnance:
   posologie
-  libelle
+  medicament
   nbr jours de consommation
 
-Livraison : page pour faire une consultation et une fiche patient avec la liste de consultation.
+Workflow : en tant que medecin
+  page consultation -> choisit le patient, l'etablissement -> saisie les parametres -> saisie lignes d'ordonnances.
+
+Livraison : page pour faire une consultation et une fiche patient (qui get l'api de findById (n'importe quel techno)) avec la liste de consultation.
+
+- [ ] etablir les tables a utiliser
+  - [ ] parametre
+  - [ ] medicament
+  - [ ] etablissement
+  - [ ] consultationMere
+  - [ ] consultationFille
+  - [ ] ordonnanceMere
+  - [ ] ordonnanceFille
+- [ ] Consultation
+  - [ ] backend
+    - [ ] showConsultationForm
+    - [ ] creation de ConsultationFormDto
+    - [ ] lier les donnees de chaque variable dans le formulaire
+    - [ ] fonction de validation de donnees
+      - [ ] validate consultationFille et consultationMere
+    - [ ] fonction d'insertion
+      - [ ] valider donneer avant d'inserer
+    - [ ] fonction d'update
+    - [ ] fonction delete
+    - [ ] fonction pour lister les consultations
+    - [ ] fonction getDetailsConsultation
+  - [ ] frontend
+    - [ ] creation le formulaire pour la consultation
+    - [ ] creation page pour liste la liste de consultation
+- [ ] CRUD pour les medicaments
+  - [ ] faire les pages
+    - [ ] liste
+      - [ ] detail
+    - [ ] form (avec dto)
