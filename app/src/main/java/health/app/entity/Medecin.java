@@ -1,5 +1,7 @@
 package health.app.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -28,6 +30,7 @@ public class Medecin {
     @Column(name = "numeroordre", unique = true, length = 50)
     private String numeroOrdre;
 
+    @JsonIgnore
     @OneToOne(optional = false)
     @JoinColumn(name = "idutilisateur", nullable = false, unique = true)
     private Utilisateur utilisateur;

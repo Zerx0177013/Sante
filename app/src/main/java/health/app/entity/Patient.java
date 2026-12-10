@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -44,6 +46,7 @@ public class Patient {
     private String email;
 
     // null si le patient n'a pas (encore) de compte
+    @JsonIgnore
     @OneToOne
     @JoinColumn(name = "idutilisateur", unique = true)
     private Utilisateur utilisateur;
