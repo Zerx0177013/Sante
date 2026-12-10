@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -57,6 +58,10 @@ public class ConsultationService {
         this.utilisateurRepository = utilisateurRepository;
         this.parametreRepository = parametreRepository;
         this.medicamentRepository = medicamentRepository;
+    }
+
+    public List<ConsultationMere> getAllConsultation() {
+        return consultationMereRepository.findAll(Sort.by(Sort.Direction.DESC, "dateConsultation"));
     }
 
     @Transactional
