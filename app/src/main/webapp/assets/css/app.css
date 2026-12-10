@@ -324,6 +324,15 @@ body.connecte {
     gap: 0 1.25rem;
 }
 
+.ligne-ordonnance {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 6rem auto;
+    gap: 0 1rem;
+    align-items: end;
+}
+
+.ligne-ordonnance .retirer-ligne { margin-bottom: 2.25rem; }
+
 .pied-formulaire {
     margin-top: 1rem;
     padding-top: 1.5rem;
@@ -439,7 +448,7 @@ body.connecte {
 
     .contenu { padding: 1.75rem 1rem 3rem; }
 
-    .grille-2 { grid-template-columns: 1fr; }
+    .grille-2, .ligne-ordonnance { grid-template-columns: 1fr; }
 
     .fiche div { grid-template-columns: 1fr; gap: .15rem; padding: .8rem 1rem; }
 

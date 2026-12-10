@@ -14,7 +14,8 @@
     String uri = uriForward != null ? uriForward.toString() : request.getRequestURI();
     String chemin = uri.startsWith(ctx) ? uri.substring(ctx.length()) : uri;
     boolean surPatients = chemin.startsWith("/patients");
-    boolean surAccueil = !surPatients;
+    boolean surConsultation = chemin.startsWith("/consultation");
+    boolean surAccueil = chemin.startsWith("/home");
 %>
 <!DOCTYPE html>
 <html lang="fr">
@@ -38,6 +39,7 @@
 
         <% if (medecin) { %>
             <a href="<%= ctx %>/patients"<%= surPatients ? " aria-current=\"page\"" : "" %>>Patients</a>
+            <a href="<%= ctx %>/consultation/form"<%= surConsultation ? " aria-current=\"page\"" : "" %>> Consultation </a>
         <% } %>
 
         <a class="rail-sortie-mobile" href="<%= ctx %>/logout">Se déconnecter</a>
