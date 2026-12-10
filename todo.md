@@ -203,15 +203,15 @@ Livraison : page pour faire une consultation et une fiche patient (qui get l'api
   - [x] ordonnanceFille
 - [ ] Consultation
   - [ ] backend
-    - [ ] showConsultationForm
-      - [ ] ListParametre
-      - [ ] ListPatient
-      - [ ] ListEtablissement
-      - [ ] ListMedicament
-    - [ ] creation de ConsultationFormDto
-    - [ ] lier les donnees de chaque variable dans le formulaire
-    - [ ] fonction de validation de donnees
-      - [ ] validate consultationFille et consultationMere
+    - [x] showConsultationForm
+      - [x] ListParametre
+      - [x] ListPatient
+      - [x] ListEtablissement
+      - [x] ListMedicament
+    - [x] creation de ConsultationFormDto
+    - [x] lier les donnees de chaque variable dans le formulaire
+      - [x] fonction de validation de donnees
+      - [x] validate consultationFille et consultationMere
     - [ ] fonction d'insertion
       - [ ] valider donneer avant d'inserer
     - [ ] fonction d'update
