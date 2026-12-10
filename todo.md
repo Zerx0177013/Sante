@@ -212,17 +212,17 @@ Livraison : page pour faire une consultation et une fiche patient (qui get l'api
     - [x] lier les donnees de chaque variable dans le formulaire
       - [x] fonction de validation de donnees
       - [x] validate consultationFille et consultationMere
-    - [ ] fonction d'insertion
-      - [ ] valider donneer avant d'inserer
+    - [x] fonction d'insertion
+      - [x] valider donneer avant d'inserer
     - [ ] fonction d'update
     - [ ] fonction delete
-    - [ ] fonction pour lister les consultations
-    - [ ] fonction getDetailsConsultation
+    - [ ] fonction pour lister les consultations du patient
+    - [ ] getConsultationDetails pour une certaine consultation (new endpoint)
   - [ ] frontend
     - [ ] creation le formulaire pour la consultation
     - [ ] creation page pour liste la liste de consultation
-- [ ] CRUD pour les medicaments
-  - [ ] faire les pages
-    - [ ] liste
-      - [ ] detail
-    - [ ] form (avec dto)
+- [x] CRUD pour les medicaments
+  - [x] faire les pages
+    - [x] liste
+      - [x] detail
+    - [x] form (avec dto)
