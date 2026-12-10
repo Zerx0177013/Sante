@@ -259,8 +259,13 @@ body.connecte {
 
 .saisie { position: relative; }
 
+.champ textarea { resize: vertical; min-height: 7rem; line-height: 1.5; }
+
+.texte-long { white-space: pre-line; }
+
 .champ input,
-.champ select {
+.champ select,
+.champ textarea {
     width: 100%;
     padding: .8rem .9rem;
     font: inherit;
@@ -280,10 +285,12 @@ body.connecte {
 }
 
 .champ input:hover,
-.champ select:hover { border-color: var(--muted); }
+.champ select:hover,
+.champ textarea:hover { border-color: var(--muted); }
 
 .champ input:focus,
-.champ select:focus {
+.champ select:focus,
+.champ textarea:focus {
     outline: 3px solid rgba(46, 94, 85, .28);
     outline-offset: 0;
     border-color: var(--scrub);

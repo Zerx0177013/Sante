@@ -15,6 +15,7 @@
     String chemin = uri.startsWith(ctx) ? uri.substring(ctx.length()) : uri;
     boolean surPatients = chemin.startsWith("/patients");
     boolean surConsultation = chemin.startsWith("/consultation");
+    boolean surMedicaments = chemin.startsWith("/medicaments");
     boolean surAccueil = chemin.startsWith("/home");
 %>
 <!DOCTYPE html>
@@ -39,6 +40,7 @@
 
         <% if (medecin) { %>
             <a href="<%= ctx %>/patients"<%= surPatients ? " aria-current=\"page\"" : "" %>>Patients</a>
+            <a href="<%= ctx %>/medicaments"<%= surMedicaments ? " aria-current=\"page\"" : "" %>>Médicaments</a>
             <a href="<%= ctx %>/consultation/form"<%= surConsultation ? " aria-current=\"page\"" : "" %>> Consultation </a>
         <% } %>
 

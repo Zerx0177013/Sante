@@ -60,6 +60,12 @@ public class ConsultationService {
         this.medicamentRepository = medicamentRepository;
     }
 
+
+    public ConsultationMere getConsultationById(Integer id) {
+        return consultationMereRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Consultation introuvable"));
+    }
+
     public List<ConsultationMere> getAllConsultation() {
         return consultationMereRepository.findAll(Sort.by(Sort.Direction.DESC, "dateConsultation"));
     }
