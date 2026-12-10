@@ -12,7 +12,5 @@ public interface UtilisateurRepository extends JpaRepository<Utilisateur, Intege
 
     boolean existsByEmail(String email);
 
-    Optional<Utilisateur> findByPatientId(Integer patientId);
-
     boolean existsByMotDePasse(String password);
 }

@@ -1,7 +1,18 @@
+-- le lien compte <-> patient passe de utilisateur.idPatient à patient.idUtilisateur
+ALTER TABLE patient ADD COLUMN idUtilisateur INT UNIQUE REFERENCES utilisateur(id);
+UPDATE patient p SET idUtilisateur = u.id FROM utilisateur u WHERE u.idPatient = p.id;
+ALTER TABLE utilisateur DROP COLUMN idPatient;
+
 CREATE TABLE parametre(            -- référentiel : pulse, temperature, tension, poids
     id SERIAL PRIMARY KEY,
     nom VARCHAR(100) NOT NULL UNIQUE,
     unite VARCHAR(20)              -- bpm, °C, mmHg, kg
+);
+
+CREATE TABLE medicament(
+    id SERIAL PRIMARY KEY,
+    nom VARCHAR(255) NOT NULL UNIQUE,
+    description TEXT
 );
 
 CREATE TABLE etablissement(
@@ -9,6 +20,19 @@ CREATE TABLE etablissement(
     nom VARCHAR(255) NOT NULL UNIQUE,
     adresse VARCHAR(255) NOT NULL
 );
+
+CREATE TABLE medecin(
+    id SERIAL PRIMARY KEY,
+    nom VARCHAR(255) NOT NULL,
+    prenom VARCHAR(255),
+    specialite VARCHAR(100),
+    numeroOrdre VARCHAR(50) UNIQUE,
+    idUtilisateur INT NOT NULL UNIQUE REFERENCES utilisateur(id)
+);
+
+INSERT INTO medecin (nom, prenom, specialite, idUtilisateur)
+SELECT 'Doe', 'John', 'Médecine générale', id
+FROM utilisateur WHERE email = 'john.doe@example.com';
 
 CREATE TABLE consultationMere(
     id SERIAL PRIMARY KEY,

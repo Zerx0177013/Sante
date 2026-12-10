@@ -13,6 +13,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -41,6 +42,11 @@ public class Patient {
 
     @Column(name = "email", nullable = false, unique = true, length = 150)
     private String email;
+
+    // null si le patient n'a pas (encore) de compte
+    @OneToOne
+    @JoinColumn(name = "idutilisateur", unique = true)
+    private Utilisateur utilisateur;
 
     @CreationTimestamp
     @Column(name = "datecreation", updatable = false)
@@ -107,6 +113,14 @@ public class Patient {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Utilisateur getUtilisateur() {
+        return utilisateur;
+    }
+
+    public void setUtilisateur(Utilisateur utilisateur) {
+        this.utilisateur = utilisateur;
     }
 
     public LocalDateTime getDateCreation() {

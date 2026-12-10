@@ -73,22 +73,21 @@ public class PatientService {
             throw new IllegalArgumentException("Cet email est déjà utilisé");
         }
 
-        Patient patient = new Patient();
-        remplirPatient(patient, form);
-        patient = patientRepository.save(patient);
-
         UtilisateurRole rolePatient = utilisateurRoleRepository.findByLibelle(ConstanteRole.PATIENT)
                 .orElseThrow(() -> new IllegalStateException("Rôle Patient introuvable en base"));
 
+        // le compte d'abord : c'est patient.idUtilisateur qui pointe vers lui
         Utilisateur utilisateur = new Utilisateur();
-        utilisateur.setNom(patient.getNom());
-        utilisateur.setEmail(patient.getEmail());
+        utilisateur.setNom(form.getNom().trim());
+        utilisateur.setEmail(form.getEmail().trim().toLowerCase());
         utilisateur.setMotDePasse(authService.hash(form.getMotDePasse()));
         utilisateur.setRole(rolePatient);
-        utilisateur.setPatient(patient);
-        utilisateurRepository.save(utilisateur);
+        utilisateur = utilisateurRepository.save(utilisateur);
 
-        return patient;
+        Patient patient = new Patient();
+        remplirPatient(patient, form);
+        patient.setUtilisateur(utilisateur);
+        return patientRepository.save(patient);
     }
 
 
@@ -108,7 +107,7 @@ public class PatientService {
         remplirPatient(patient, form);
         patient = patientRepository.save(patient);
 
-        Utilisateur utilisateur = utilisateurRepository.findByPatientId(patient.getId()).orElse(null);
+        Utilisateur utilisateur = patient.getUtilisateur();
         if (utilisateur != null) {
             utilisateur.setNom(patient.getNom());
             utilisateur.setEmail(patient.getEmail());
@@ -127,8 +126,12 @@ public class PatientService {
         if (patient == null) {
             throw new IllegalArgumentException("Patient introuvable");
         }
-        utilisateurRepository.findByPatientId(id).ifPresent(utilisateurRepository::delete);
+        // le patient d'abord : il porte la FK vers le compte
+        Utilisateur utilisateur = patient.getUtilisateur();
         patientRepository.delete(patient);
+        if (utilisateur != null) {
+            utilisateurRepository.delete(utilisateur);
+        }
     }
 
 
