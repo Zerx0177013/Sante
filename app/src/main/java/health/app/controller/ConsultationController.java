@@ -1,7 +1,11 @@
 package health.app.controller;
 
+import java.util.List;
+
 import org.springframework.context.ApplicationContext;
 
+import health.app.dto.ConsultationFormDto;
+import health.app.service.ConsultationService;
 import health.app.service.EtablissementService;
 import health.app.service.MedicamentService;
 import health.app.service.ParametreService;
@@ -11,6 +15,7 @@ import roro.annotation.Auth;
 import roro.annotation.MonController;
 import roro.annotation.UrlMapping;
 import roro.util.ModAndView;
+import roro.util.MySession;
 
 @MonController
 public class ConsultationController {
@@ -18,6 +23,24 @@ public class ConsultationController {
     @Auth(roles = ConstanteRole.MEDECIN)
     @UrlMapping(value = "/consultation/form", method = "GET")
     public ModAndView showConsultationForm(ApplicationContext ctx) {
+        return formulaire(ctx, null);
+    }
+
+    @Auth(roles = ConstanteRole.MEDECIN)
+    @UrlMapping(value = "/consultation/form", method = "POST")
+    public ModAndView ajouterConsultation(ConsultationFormDto form, MySession session, ApplicationContext ctx) {
+        ConsultationService consultationService = ctx.getBean(ConsultationService.class);
+        String emailMedecin = (String) session.getAttribute("user");
+
+        try {
+            consultationService.creerConsultation(form, emailMedecin);
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            return formulaire(ctx, e.getMessage());
+        }
+        return redirect("/patients/detail?id=" + form.getIdPatient());
+    }
+
+    private ModAndView formulaire(ApplicationContext ctx, String error) {
         ModAndView modAndView = new ModAndView();
         modAndView.setView("consultationForm");
 
@@ -33,9 +56,16 @@ public class ConsultationController {
         MedicamentService medicamentService = ctx.getBean(MedicamentService.class);
         modAndView.addValue("medicaments", medicamentService.getAllMedicament());
 
+        if (error != null) {
+            modAndView.addValue("error", List.of(error));
+        }
         return modAndView;
     }
 
-    
-
+    private ModAndView redirect(String url) {
+        ModAndView modAndView = new ModAndView();
+        modAndView.addValue("url", List.of(url));
+        modAndView.setView("redirect");
+        return modAndView;
+    }
 }
