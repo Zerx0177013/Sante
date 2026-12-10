@@ -1,0 +1,11 @@
+{
+  "appId": "mg.itu.gargote",
+  "appName": "Gargote Mobile",
+  "webDir": "dist",
+  "server": {
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

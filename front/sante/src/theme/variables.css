@@ -1,0 +1,142 @@
+/*
+ * Charte "carnet de santé".
+ * Pin profond = couleur de l'application, papier clair = fond,
+ * rouge d'ordonnance = réservé au ℞ et aux valeurs hors norme.
+ */
+:root {
+  --sante-pin: #17473f;
+  --sante-pin-clair: #e3ece8;
+  --sante-papier: #f4f6f3;
+  --sante-feuille: #ffffff;
+  --sante-encre: #1a2420;
+  --sante-encre-douce: #56645e;
+  --sante-trait: #d3dbd6;
+  --sante-rouge: #b3261e;
+  --sante-bleu-froid: #2f5d8a;
+
+  --sante-police: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+
+  --ion-font-family: var(--sante-police);
+  --ion-background-color: var(--sante-papier);
+  --ion-background-color-rgb: 244, 246, 243;
+  --ion-text-color: var(--sante-encre);
+  --ion-text-color-rgb: 26, 36, 32;
+  --ion-item-background: var(--sante-feuille);
+  --ion-toolbar-background: var(--sante-papier);
+  --ion-border-color: var(--sante-trait);
+
+  --ion-color-primary: #17473f;
+  --ion-color-primary-rgb: 23, 71, 63;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #143e37;
+  --ion-color-primary-tint: #2e5952;
+
+  --ion-color-danger: #b3261e;
+  --ion-color-danger-rgb: 179, 38, 30;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9e211a;
+  --ion-color-danger-tint: #bb3c35;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* :root.md / :root.ios : même spécificité que la palette sombre d'Ionic,
+     qui sinon impose son gris #1f1f1f aux barres et aux fonds */
+  :root,
+  :root.md,
+  :root.ios {
+    --sante-pin: #7fc1b2;
+    --sante-pin-clair: #1d3631;
+    --sante-papier: #121816;
+    --sante-feuille: #1b2320;
+    --sante-encre: #e6ece9;
+    --sante-encre-douce: #9aa8a2;
+    --sante-trait: #2e3a35;
+    --sante-rouge: #f2867e;
+    --sante-bleu-froid: #8db7e0;
+
+    --ion-background-color: var(--sante-papier);
+    --ion-background-color-rgb: 18, 24, 22;
+    --ion-text-color: var(--sante-encre);
+    --ion-text-color-rgb: 230, 236, 233;
+    --ion-item-background: var(--sante-feuille);
+    --ion-toolbar-background: var(--sante-papier);
+
+    --ion-color-primary: #7fc1b2;
+    --ion-color-primary-rgb: 127, 193, 178;
+    --ion-color-primary-contrast: #0d1412;
+    --ion-color-primary-contrast-rgb: 13, 20, 18;
+    --ion-color-primary-shade: #70aa9d;
+    --ion-color-primary-tint: #8cc7ba;
+  }
+}
+
+/* ---------- Barre du haut ---------- */
+
+/* La barre se fond dans le papier et s'aligne sur la colonne de contenu (640px) */
+ion-toolbar {
+  --background: var(--sante-papier);
+  --color: var(--sante-encre);
+  --border-width: 0;
+  --min-height: 56px;
+  --padding-start: max(4px, calc((100% - 640px) / 2 + 4px));
+  --padding-end: max(4px, calc((100% - 640px) / 2 + 4px));
+}
+
+ion-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Titre de la page d'accueil (liste des patients) */
+ion-title.titre-racine {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Retour : en casse normale, couleur de l'application */
+ion-back-button {
+  --color: var(--sante-pin);
+  --icon-font-size: 22px;
+}
+
+ion-back-button::part(native) {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Recherche : plate, bordée comme les autres éléments */
+ion-searchbar.md,
+ion-searchbar.ios {
+  --background: var(--sante-feuille);
+  --box-shadow: 0 0 0 1px var(--sante-trait);
+  --border-radius: 10px;
+  --color: var(--sante-encre);
+  --icon-color: var(--sante-encre-douce);
+  --placeholder-color: var(--sante-encre-douce);
+}
+
+/* Chiffres alignés partout où l'on affiche des mesures */
+.chiffres {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus clavier visible */
+:focus-visible {
+  outline: 2px solid var(--sante-pin);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

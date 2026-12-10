@@ -1,0 +1,7 @@
+{
+  "appId": "mg.itu.sante",
+  "appName": "Santé",
+  "webDir": "dist",
+  "server": { "cleartext": true },
+  "android": { "allowMixedContent": true }
+}
