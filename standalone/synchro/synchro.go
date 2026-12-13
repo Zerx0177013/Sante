@@ -124,10 +124,37 @@ func recupererPatient(url string) ([]Patient, error) {
 
 }
 
-func main() {
-	err := synchroniser()
-	if err != nil {
-		log.Fatal(err)
+func process() {
+	for {
+		fmt.Print("Choisissez une option :\n" +
+			"1. Synchroniser les QR codes\n" +
+			"2. Supprimer TOUS les QR codes\n" +
+			"3. Quitter\n")
+		var choix int
+		fmt.Scanln(&choix)
+		switch choix {
+		case 1:
+			err := synchroniser()
+			if err != nil {
+				log.Fatal(err)
+			}
+			log.Print("synchronisation terminee")
+		case 2:
+			var racine string = filepath.Join(qrcommun.REPERTOIRE_CDN, "patient")
+			err := os.RemoveAll(racine)
+			if err != nil {
+				log.Fatal(err)
+			}
+			log.Print("tous les QR codes ont été supprimés")
+		case 3:
+			log.Print("au revoir !")
+			return
+		default:
+			fmt.Println("Option invalide. Veuillez réessayer.")
+		}
 	}
-	log.Print("synchronisation terminee")
+}
+
+func main() {
+	process()
 }
