@@ -12,10 +12,10 @@ import (
 	"github.com/skip2/go-qrcode"
 )
 
-const IP_LOCALHOST = "localhost"
+const IP_LOCALHOST = "192.168.0.131"
 const PORT_FRONT = "8100"
 const REPERTOIRE_CDN = "/var/www/sante-cdn"
-const URL_PATIENT = "http://"+IP_LOCALHOST+":"+PORT_FRONT+"/patient/"
+const URL_PATIENT = "http://"+IP_LOCALHOST+":"+PORT_FRONT+"/patients/"
 const QR_SIZE int = 300
 const QR_QUALITY int = 95
 
