@@ -77,7 +77,7 @@ export interface LigneOrdonnance {
 export interface Ordonnance {
   id: number;
   dateCreation: DateJava;
-  lignes: LigneOrdonnance[];
+  ordonnanceFilles: LigneOrdonnance[];
 }
 
 /**
@@ -100,6 +100,6 @@ export interface ConsultationDetail {
   patient: Patient;
   medecin: Medecin;
   etablissement: Etablissement;
-  mesures: MesureParametre[];
-  ordonnance: Ordonnance | null;
+  mesuresParametres: MesureParametre[];
+  ordonnanceMere: Ordonnance | null;
 }
