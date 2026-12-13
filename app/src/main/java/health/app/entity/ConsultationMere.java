@@ -17,6 +17,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -45,6 +46,11 @@ public class ConsultationMere {
     @JsonManagedReference
     @OneToMany(mappedBy = "consultationMere", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<ConsultationFille> consultationFilles;
+
+    @JsonManagedReference("consultation-ordonnance")
+    @OneToOne(mappedBy = "consultationMere")
+    private OrdonnanceMere ordonnanceMere;
+
 
     public ConsultationMere() {
     }
@@ -95,5 +101,13 @@ public class ConsultationMere {
 
     public void setConsultationFilles(List<ConsultationFille> consultationFilles) {
         this.consultationFilles = consultationFilles;
+    }
+
+    public OrdonnanceMere getOrdonnanceMere() {
+        return ordonnanceMere;
+    }
+
+    public void setOrdonnanceMere(OrdonnanceMere ordonnanceMere) {
+        this.ordonnanceMere = ordonnanceMere;
     }
 }
