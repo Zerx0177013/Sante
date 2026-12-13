@@ -216,13 +216,20 @@ Livraison : page pour faire une consultation et une fiche patient (qui get l'api
       - [x] valider donneer avant d'inserer
     - [ ] fonction d'update
     - [ ] fonction delete
-    - [ ] fonction pour lister les consultations du patient
-    - [ ] getConsultationDetails pour une certaine consultation (new endpoint)
+    - [x] utiliser findById pour la fiche de patient
+    - [x] fonction pour lister les consultations du patient
+    - [ ] getConsultationDetails pour une consultation precise (new endpoint)
   - [ ] frontend
-    - [ ] creation le formulaire pour la consultation
-    - [ ] creation page pour liste la liste de consultation
+    - [x] creation le formulaire pour la consultation
 - [x] CRUD pour les medicaments
   - [x] faire les pages
     - [x] liste
       - [x] detail
     - [x] form (avec dto)
+- [ ] Front
+  - [x] etablir le contrat et le format de donnees
+  - [x] creation page vue pour la fiche du patient
+  - [x] creation component pour lister les consultations
+  - [x] fetch depuis l'endpoint de findById de java
+  - [x] mettre VITE_USE_MOCK to false
+  - [x] configurer l'env pour pointer vers l'api java
