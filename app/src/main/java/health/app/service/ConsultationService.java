@@ -60,6 +60,12 @@ public class ConsultationService {
         this.medicamentRepository = medicamentRepository;
     }
 
+    public List<ConsultationMere> getConsultations(Patient patient) {
+        if (patient == null) {
+            throw new IllegalArgumentException("Le patient est obligatoire");
+        }
+        return consultationMereRepository.findByPatientIdOrderByDateConsultationDesc(patient.getId());
+    }
 
     public ConsultationMere getConsultationById(Integer id) {
         return consultationMereRepository.findById(id)
