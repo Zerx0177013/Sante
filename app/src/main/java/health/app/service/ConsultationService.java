@@ -9,6 +9,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import health.app.dto.ConsultationDetailDto;
 import health.app.dto.ConsultationFormDto;
 import health.app.dto.OrdonnanceLigne;
 import health.app.dto.ParametreLigne;
@@ -67,9 +68,23 @@ public class ConsultationService {
         return consultationMereRepository.findByPatientIdOrderByDateConsultationDesc(patient.getId());
     }
 
-    public ConsultationMere getConsultationById(Integer id) {
-        return consultationMereRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Consultation introuvable"));
+    public ConsultationDetailDto getConsultationDetailById(Integer id) {
+        // return consultationMereRepository.findById(id)
+        //         .orElseThrow(() -> new IllegalArgumentException("Consultation introuvable"));
+
+        ConsultationMere consultation = consultationMereRepository.findById(id).orElse(null);
+        if (consultation == null) {
+            throw new IllegalArgumentException("Consultation introuvable");
+        }
+        ConsultationDetailDto dto = new ConsultationDetailDto();
+        dto.setId(consultation.getId());
+        dto.setDateConsultation(consultation.getDateConsultation());
+        dto.setPatient(consultation.getPatient());
+        dto.setMedecin(consultation.getMedecin());
+        dto.setEtablissement(consultation.getEtablissement());
+        dto.setOrdonnanceMere(consultation.getOrdonnanceMere());
+        dto.setMesuresParametres(consultation.getConsultationFilles());
+        return dto;
     }
 
     public List<ConsultationMere> getAllConsultation() {
