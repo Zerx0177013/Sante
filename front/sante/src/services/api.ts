@@ -73,7 +73,7 @@ export default {
   /** GET /api/consultation?id=   (à créer côté Java : getConsultationDetails) */
   async getConsultation(id: number): Promise<ConsultationDetail> {
     if (MOCK) return delai(fictif.consultations.find((c) => c.id === id) ?? introuvable("Consultation"));
-    const consultation = await requete<ConsultationDetail | null>("/consultation?id=" + id);
+    const consultation = await requete<ConsultationDetail | null>("/api/consultation?id=" + id);
     return consultation ?? introuvable("Consultation");
   },
 };
