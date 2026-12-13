@@ -1,5 +1,7 @@
 package health.app.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -20,6 +22,7 @@ public class ConsultationFille {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "idConsultationMere", nullable = false)
+    @JsonBackReference
     private ConsultationMere consultationMere;
 
     @ManyToOne(optional = false)
