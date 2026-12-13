@@ -53,7 +53,7 @@ export default {
   /** GET /api/patient?id= (PatientController.findById) */
   async getPatient(id: number): Promise<Patient> {
     if (MOCK) return delai(fictif.patients.find((p) => p.id === id) ?? introuvable("Patient"));
-    const patient = await requete<Patient | null>("/patient?id=" + id);
+    const patient = await requete<Patient | null>("/api/patient?id=" + id);
     return patient ?? introuvable("Patient");
   },
 
@@ -67,7 +67,7 @@ export default {
         fictif.consultations.filter((c) => c.patient.id === idPatient).map(fictif.resumer),
       );
     }
-    return requete("/patient/consultations?id=" + idPatient);
+    return requete("/api/patient/consultations?id=" + idPatient);
   },
 
   /** GET /api/consultation?id=   (à créer côté Java : getConsultationDetails) */
