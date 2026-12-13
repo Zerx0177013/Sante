@@ -85,11 +85,11 @@ export const consultations: ConsultationDetail[] = [
     patient: patients[0]!,
     medecin: medecins[0]!,
     etablissement: etablissements[0]!,
-    mesures: mesures(104, 38.9, 12.5, 71.2),
-    ordonnance: {
+    mesuresParametres: mesures(104, 38.9, 12.5, 71.2),
+    ordonnanceMere: {
       id: 501,
       dateCreation: "2026-12-08T09:52:00",
-      lignes: [
+      ordonnanceFilles: [
         { id: 1, medicament: paracetamol, posologie: "1 comprimé 3 fois par jour, après les repas", nbJours: 5 },
         { id: 2, medicament: amoxicilline, posologie: "1 comprimé matin et soir", nbJours: 7 },
       ],
@@ -101,11 +101,11 @@ export const consultations: ConsultationDetail[] = [
     patient: patients[0]!,
     medecin: medecins[1]!,
     etablissement: etablissements[0]!,
-    mesures: mesures(78, 36.8, 15.2, 72.0),
-    ordonnance: {
+    mesuresParametres: mesures(78, 36.8, 15.2, 72.0),
+    ordonnanceMere: {
       id: 430,
       dateCreation: "2026-10-14T14:40:00",
-      lignes: [{ id: 3, medicament: amlodipine, posologie: "1 comprimé le matin", nbJours: 30 }],
+      ordonnanceFilles: [{ id: 3, medicament: amlodipine, posologie: "1 comprimé le matin", nbJours: 30 }],
     },
   },
   {
@@ -114,8 +114,8 @@ export const consultations: ConsultationDetail[] = [
     patient: patients[0]!,
     medecin: medecins[0]!,
     etablissement: etablissements[1]!,
-    mesures: mesures(70, 36.6, 12.0, 73.4),
-    ordonnance: null,
+    mesuresParametres: mesures(70, 36.6, 12.0, 73.4),
+    ordonnanceMere: null,
   },
   {
     id: 99,
@@ -123,11 +123,11 @@ export const consultations: ConsultationDetail[] = [
     patient: patients[1]!,
     medecin: medecins[0]!,
     etablissement: etablissements[1]!,
-    mesures: mesures(92, 37.9, 11.0, 58.3),
-    ordonnance: {
+    mesuresParametres: mesures(92, 37.9, 11.0, 58.3),
+    ordonnanceMere: {
       id: 488,
       dateCreation: "2026-11-29T11:20:00",
-      lignes: [
+      ordonnanceFilles: [
         { id: 4, medicament: sro, posologie: "1 sachet dans 1 L d'eau, à boire dans la journée", nbJours: 3 },
         { id: 5, medicament: paracetamol, posologie: "1 comprimé si fièvre, 4 par jour au maximum", nbJours: 3 },
       ],
@@ -141,7 +141,7 @@ export function resumer(c: ConsultationDetail): ConsultationResume {
     dateConsultation: c.dateConsultation,
     medecin: c.medecin,
     etablissement: c.etablissement,
-    mesures: c.mesures,
-    nbMedicaments: c.ordonnance?.lignes.length ?? 0,
+    mesures: c.mesuresParametres,
+    nbMedicaments: c.ordonnanceMere?.ordonnanceFilles.length ?? 0,
   };
 }

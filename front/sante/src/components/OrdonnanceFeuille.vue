@@ -17,12 +17,12 @@
 
     <p class="pour">Pour <strong>{{ patient.nom }}</strong></p>
 
-    <p v-if="!ordonnance || ordonnance.lignes.length === 0" class="vide">
+    <p v-if="!ordonnance || ordonnance.ordonnanceFilles.length === 0" class="vide">
       Aucun médicament prescrit lors de cette consultation.
     </p>
 
     <ul v-else class="lignes">
-      <li v-for="l in ordonnance.lignes" :key="l.id">
+      <li v-for="l in ordonnance.ordonnanceFilles" :key="l.id">
         <div class="ligne-tete">
           <span class="medicament">{{ l.medicament.nom }}</span>
           <span class="duree chiffres">{{ l.nbJours }}&nbsp;{{ l.nbJours > 1 ? 'jours' : 'jour' }}</span>

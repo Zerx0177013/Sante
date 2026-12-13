@@ -30,15 +30,15 @@
 
     <section class="parametres" aria-labelledby="titre-parametres">
       <h2 id="titre-parametres">Paramètres</h2>
-      <p v-if="consultation.mesures.length === 0" class="vide">Aucun paramètre saisi.</p>
+      <p v-if="consultation.mesuresParametres.length === 0" class="vide">Aucun paramètre saisi.</p>
       <div v-else class="grille">
-        <MesureTuile v-for="m in consultation.mesures" :key="m.id" :mesure="m" />
+        <MesureTuile v-for="m in consultation.mesuresParametres" :key="m.id" :mesure="m" />
       </div>
     </section>
 
     <section class="prescription">
       <OrdonnanceFeuille
-        :ordonnance="consultation.ordonnance"
+        :ordonnance="consultation.ordonnanceMere"
         :medecin="consultation.medecin"
         :patient="consultation.patient"
         :etablissement="consultation.etablissement"
