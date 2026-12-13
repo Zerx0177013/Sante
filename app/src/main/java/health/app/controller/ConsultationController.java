@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.context.ApplicationContext;
 
+import health.app.dto.ConsultationDetailDto;
 import health.app.dto.ConsultationFormDto;
 import health.app.entity.ConsultationMere;
 import health.app.entity.Patient;
@@ -25,9 +26,9 @@ public class ConsultationController {
 
     @Rest
     @UrlMapping(value = "/api/consultation", method = "GET")
-    public ConsultationMere getConsultation(Integer id, ApplicationContext ctx) {
+    public ConsultationDetailDto getConsultation(Integer id, ApplicationContext ctx) {
         ConsultationService consultationService = ctx.getBean(ConsultationService.class);
-        return consultationService.getConsultationById(id);
+        return consultationService.getConsultationDetailById(id);
     }
 
     @Rest
