@@ -38,6 +38,7 @@
         <dd>{{ patient.adresse }}</dd>
       </div>
     </dl>
+    <img :src="patient.qrcodeUrl" alt="QR Code du patient" class="qrcode" />
   </section>
 </template>
 
@@ -52,6 +53,13 @@ const age = computed(() => calculerAge(props.patient.dateNaissance));
 </script>
 
 <style scoped>
+.qrcode {
+  display: block;
+  width: 160px;
+  height: auto;
+  margin-top: 22px;
+}
+
 .entete {
   padding: 8px 20px 4px;
 }
@@ -100,7 +108,7 @@ h1 {
   border-top: 1px solid var(--sante-trait);
 }
 
-.coordonnees > div {
+.coordonnees>div {
   display: grid;
   grid-template-columns: 7.5rem 1fr;
   gap: 12px;

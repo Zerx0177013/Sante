@@ -26,6 +26,7 @@ export interface Patient {
   email: string;
   dateCreation?: DateJava;
   dateModification?: DateJava;
+  qrcodeUrl?: string;
 }
 
 /** entity/Medecin.java */

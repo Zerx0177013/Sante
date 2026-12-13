@@ -17,6 +17,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 @Entity
 @Table(name = "patient")
@@ -59,6 +60,9 @@ public class Patient {
     @Column(name = "datemodification")
     private LocalDateTime dateModification;
 
+    @Transient
+    private String qrcodeUrl;
+
     public Patient() {
     }
 
@@ -80,6 +84,22 @@ public class Patient {
 
     public LocalDate getDateNaissance() {
         return dateNaissance;
+    }
+
+    public void setDateCreation(LocalDateTime dateCreation) {
+        this.dateCreation = dateCreation;
+    }
+
+    public void setDateModification(LocalDateTime dateModification) {
+        this.dateModification = dateModification;
+    }
+
+    public String getQrcodeUrl() {
+        return qrcodeUrl;
+    }
+
+    public void setQrcodeUrl(String qrcodeUrl) {
+        this.qrcodeUrl = qrcodeUrl;
     }
 
     public void setDateNaissance(LocalDate dateNaissance) {

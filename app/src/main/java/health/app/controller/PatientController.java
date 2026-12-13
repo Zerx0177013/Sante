@@ -31,7 +31,11 @@ public class PatientController {
     @UrlMapping(value = "/api/patient", method = "GET")
     public Patient findById(Integer id, ApplicationContext ctx) {
         PatientService patientService = ctx.getBean(PatientService.class);
-        return patientService.getPatientById(id);
+        Patient patient = patientService.getPatientById(id);
+        if (patient != null) {
+            patient.setQrcodeUrl(ctx.getBean(CdnConfig.class).urlQrCode(patient.getId()));
+        }
+        return patient;
     }
 
     @Auth(roles = ConstanteRole.MEDECIN)
@@ -77,7 +81,6 @@ public class PatientController {
             Patient patient = patientService.creerPatient(form);
             messageHandler.envoyerMessage("patients",
                     String.valueOf(patient.getId()));
-
         } catch (IllegalArgumentException e) {
             form.setMotDePasse(null);
             return formulaire(ctx, form, e.getMessage());
