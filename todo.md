@@ -111,7 +111,7 @@ Le programme autonome synchronise le CDN avec l'API : il génère les QR manquan
 
 # Sprint 3
 Ajout de middleware message broker (RabbitMQ?).
-le consumer est un programme standalone et le producer sera dans le controller? java de l'ajout de patient.
+le consumer est un programme standalone avec le qrcode generator et le producer sera dans le controller? java de l'ajout de patient.
 
 - [x] setup
   - [x] installation de RabbitMQ
@@ -181,7 +181,7 @@ nbr jours de consommation
 Workflow : en tant que medecin
 page consultation -> choisit le patient, l'etablissement -> saisie les parametres -> saisie lignes d'ordonnances.
 
-Livraison : page pour faire une consultation et une fiche patient (qui get l'api de findById (n'importe quel techno)) avec la liste de consultation.
+Livraison : page pour faire une consultation et une fiche patient (qui get l'api de findById (n'importe quel techno)) avec la liste de consultation et ses details.
 
 - [x] etablir les tables a utiliser
   - [x] parametre
@@ -201,8 +201,8 @@ Livraison : page pour faire une consultation et une fiche patient (qui get l'api
   - [x] consultationFille
   - [x] ordonnanceMere
   - [x] ordonnanceFille
-- [ ] Consultation
-  - [ ] backend
+- [x] Consultation
+  - [x] backend
     - [x] showConsultationForm
       - [x] ListParametre
       - [x] ListPatient
@@ -214,19 +214,20 @@ Livraison : page pour faire une consultation et une fiche patient (qui get l'api
       - [x] validate consultationFille et consultationMere
     - [x] fonction d'insertion
       - [x] valider donneer avant d'inserer
-    - [ ] fonction d'update
-    - [ ] fonction delete
     - [x] utiliser findById pour la fiche de patient
     - [x] fonction pour lister les consultations du patient
-    - [ ] getConsultationDetails pour une consultation precise (new endpoint)
-  - [ ] frontend
+    - [x] getConsultationDetails pour une consultation precise (new endpoint)
+  - [x] frontend
     - [x] creation le formulaire pour la consultation
 - [x] CRUD pour les medicaments
   - [x] faire les pages
     - [x] liste
       - [x] detail
     - [x] form (avec dto)
-- [ ] Front
+- [ ] extra
+  - [ ] fonction d'update
+  - [ ] fonction delete
+- [x] Front
   - [x] etablir le contrat et le format de donnees
   - [x] creation page vue pour la fiche du patient
   - [x] creation component pour lister les consultations
