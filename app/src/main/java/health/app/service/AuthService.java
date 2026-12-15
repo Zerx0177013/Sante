@@ -34,6 +34,13 @@ public class AuthService {
     }
 
     public boolean auth(LoginFormDto loginFormDto) {
+        if (loginFormDto.getEmail() == null) {
+            return false;
+        }
+        // même format qu'à l'enregistrement (cf. PatientService.valider) ;
+        // le dto est modifié pour que AuthController recharge l'utilisateur avec le même email
+        loginFormDto.setEmail(loginFormDto.getEmail().trim().toLowerCase());
+
         Optional<Utilisateur> u = utilisateurRepository.findByEmail(loginFormDto.getEmail());
 
         if (u.isEmpty()) {

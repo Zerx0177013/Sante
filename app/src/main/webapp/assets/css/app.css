@@ -259,8 +259,13 @@ body.connecte {
 
 .saisie { position: relative; }
 
+.champ textarea { resize: vertical; min-height: 7rem; line-height: 1.5; }
+
+.texte-long { white-space: pre-line; }
+
 .champ input,
-.champ select {
+.champ select,
+.champ textarea {
     width: 100%;
     padding: .8rem .9rem;
     font: inherit;
@@ -280,10 +285,12 @@ body.connecte {
 }
 
 .champ input:hover,
-.champ select:hover { border-color: var(--muted); }
+.champ select:hover,
+.champ textarea:hover { border-color: var(--muted); }
 
 .champ input:focus,
-.champ select:focus {
+.champ select:focus,
+.champ textarea:focus {
     outline: 3px solid rgba(46, 94, 85, .28);
     outline-offset: 0;
     border-color: var(--scrub);
@@ -323,6 +330,15 @@ body.connecte {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 1.25rem;
 }
+
+.ligne-ordonnance {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 6rem auto;
+    gap: 0 1rem;
+    align-items: end;
+}
+
+.ligne-ordonnance .retirer-ligne { margin-bottom: 2.25rem; }
 
 .pied-formulaire {
     margin-top: 1rem;
@@ -439,7 +455,7 @@ body.connecte {
 
     .contenu { padding: 1.75rem 1rem 3rem; }
 
-    .grille-2 { grid-template-columns: 1fr; }
+    .grille-2, .ligne-ordonnance { grid-template-columns: 1fr; }
 
     .fiche div { grid-template-columns: 1fr; gap: .15rem; padding: .8rem 1rem; }
 

@@ -5,6 +5,8 @@ import java.time.LocalDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -29,6 +31,7 @@ public class Utilisateur {
     @Column(name = "email", nullable = false, unique = true, length = 150)
     private String email;
 
+    @JsonIgnore
     @Column(name = "motdepasse", nullable = false)
     private String motDePasse;
 
@@ -36,10 +39,13 @@ public class Utilisateur {
     @JoinColumn(name = "idrole", nullable = false)
     private UtilisateurRole role;
 
-    // null for a médecin, set for a patient
-    @OneToOne
-    @JoinColumn(name = "idpatient")
+    // renseigné si le compte est celui d'un patient (FK portée par patient.idUtilisateur)
+    @OneToOne(mappedBy = "utilisateur")
     private Patient patient;
+
+    // renseigné si le compte est celui d'un médecin (FK portée par medecin.idUtilisateur)
+    @OneToOne(mappedBy = "utilisateur")
+    private Medecin medecin;
 
     @CreationTimestamp
     @Column(name = "datecreation", updatable = false)
@@ -98,6 +104,14 @@ public class Utilisateur {
 
     public void setPatient(Patient patient) {
         this.patient = patient;
+    }
+
+    public Medecin getMedecin() {
+        return medecin;
+    }
+
+    public void setMedecin(Medecin medecin) {
+        this.medecin = medecin;
     }
 
     public LocalDateTime getDateCreation() {

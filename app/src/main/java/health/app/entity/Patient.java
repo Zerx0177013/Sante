@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -13,7 +15,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 @Entity
 @Table(name = "patient")
@@ -42,6 +46,12 @@ public class Patient {
     @Column(name = "email", nullable = false, unique = true, length = 150)
     private String email;
 
+    // null si le patient n'a pas (encore) de compte
+    @JsonIgnore
+    @OneToOne
+    @JoinColumn(name = "idutilisateur", unique = true)
+    private Utilisateur utilisateur;
+
     @CreationTimestamp
     @Column(name = "datecreation", updatable = false)
     private LocalDateTime dateCreation;
@@ -49,6 +59,9 @@ public class Patient {
     @UpdateTimestamp
     @Column(name = "datemodification")
     private LocalDateTime dateModification;
+
+    @Transient
+    private String qrcodeUrl;
 
     public Patient() {
     }
@@ -71,6 +84,22 @@ public class Patient {
 
     public LocalDate getDateNaissance() {
         return dateNaissance;
+    }
+
+    public void setDateCreation(LocalDateTime dateCreation) {
+        this.dateCreation = dateCreation;
+    }
+
+    public void setDateModification(LocalDateTime dateModification) {
+        this.dateModification = dateModification;
+    }
+
+    public String getQrcodeUrl() {
+        return qrcodeUrl;
+    }
+
+    public void setQrcodeUrl(String qrcodeUrl) {
+        this.qrcodeUrl = qrcodeUrl;
     }
 
     public void setDateNaissance(LocalDate dateNaissance) {
@@ -107,6 +136,14 @@ public class Patient {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Utilisateur getUtilisateur() {
+        return utilisateur;
+    }
+
+    public void setUtilisateur(Utilisateur utilisateur) {
+        this.utilisateur = utilisateur;
     }
 
     public LocalDateTime getDateCreation() {
